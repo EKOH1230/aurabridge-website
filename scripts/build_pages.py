@@ -147,6 +147,19 @@ KH2307_CARD = "assets/product-images/kh-2307-1-card.jpg"
 OB1600_CARD = "assets/product-images/ob-1600-card.jpg"
 
 
+
+def asset_photo(lang: str, path: str, nested: bool) -> str:
+    return asset(lang, display_photo(path), nested)
+
+
+def display_photo(path: str) -> str:
+    """Use the transparent cut-out when scripts/cut_product_backgrounds.py made one."""
+    cut = Path(path).with_suffix(".png")
+    if (ROOT / cut).is_file():
+        return cut.as_posix()
+    return path
+
+
 def card_files(files, card_path: str):
     path, w, h, _key = files[0]
     return [(card_path, w, h, "card")] + list(files[1:])
@@ -460,14 +473,14 @@ def build_home(lang: str) -> None:
     about = here(lang, "about.html", nested)
     partnerships = here(lang, "partnerships.html", nested)
     contact = here(lang, "contact.html", nested)
-    img2406 = asset(lang, KH2406[0][0], nested)
+    img2406 = asset_photo(lang, KH2406[0][0], nested)
     # Graded still-life of kh-2406-4.jpg for the homepage hero only. Separate
     # desktop and mobile frames keep the full product in view (no crop).
     img2406_hero = asset(lang, "assets/products/kh-2406/kh-2406-4-hero-desktop.jpg", nested)
     img2406_hero_m = asset(lang, "assets/products/kh-2406/kh-2406-4-hero-mobile.jpg", nested)
-    img2406_card = asset(lang, KH2406_CARD, nested)
-    img2307_card = asset(lang, KH2307_CARD, nested)
-    img1600_card = asset(lang, OB1600_CARD, nested)
+    img2406_card = asset_photo(lang, KH2406_CARD, nested)
+    img2307_card = asset_photo(lang, KH2307_CARD, nested)
+    img1600_card = asset_photo(lang, OB1600_CARD, nested)
     body = f'''    <section class="hero">
       <div class="hero-media">
         <picture>
@@ -535,7 +548,7 @@ def thumbs(lang: str, files, alt_list, nested: bool, model: str, sizes: str) -> 
     c = PAGES[lang]
     buttons = []
     for i, ((path, w, h, _key), alt) in enumerate(zip(files, alt_list), start=1):
-        src = asset(lang, path, nested)
+        src = asset_photo(lang, path, nested)
         pressed = "true" if i == 1 else "false"
         label = c["show_photo"].format(n=i, total=len(files))
         buttons.append(
@@ -550,7 +563,7 @@ def product_card(lang: str, model: str, name_key: str, vendor: str, para: str, s
     nested = False
     href = here(lang, f"products/{model.lower()}.html", nested)
     main = files[0]
-    src = asset(lang, main[0], nested)
+    src = asset_photo(lang, main[0], nested)
     w, h = main[1], main[2]
     thumb_html = thumbs(lang, files, alt_list, nested, model, "48px")
     specs_html = "".join(f"<li>{esc(s)}</li>" for s in specs)
@@ -651,7 +664,7 @@ def build_contact(lang: str) -> None:
 def gallery_block(lang: str, files, alt_list, model: str) -> str:
     c = PAGES[lang]
     main = files[0]
-    src = asset(lang, main[0], True)
+    src = asset_photo(lang, main[0], True)
     w, h = main[1], main[2]
     thumbs_html = thumbs(lang, files, alt_list, True, model, "72px")
     return f'''        <div class="detail-gallery" data-gallery>
