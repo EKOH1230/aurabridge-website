@@ -2,7 +2,7 @@
 
 A static B2B website for AuraBridge, a brand of Hong Kong Bright Bridge Group Co., Limited. It introduces the company and shows the range in three groups: seven scalp-care devices (KH-2406, KH-2307, KH-2306A, KH-2401C, KH-2408, KH-2205, KH-2403A), two facial-care devices (SR-2003B, SR-1903), and one alternating-pressure air mattress (OB-1600).
 
-**View the website:** https://ekoh1230.github.io/aurabridge-website/
+**View the website:** https://aurabridge.co/ (custom domain)
 
 ## View locally
 

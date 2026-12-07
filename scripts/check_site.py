@@ -23,7 +23,7 @@ FORBIDDEN = re.compile(
     re.I,
 )
 ALLOWED_EXTERNAL = (
-    "https://ekoh1230.github.io/",
+    "https://aurabridge.co",
     "https://www.brightbridgegroup.com",
     "https://github.com",
     "https://pages.github.com",
@@ -126,7 +126,7 @@ def main() -> int:
                 continue
             if link.startswith(("http://", "https://", "mailto:", "tel:")):
                 if not any(link.startswith(allow) or allow.rstrip("/") in link for allow in ALLOWED_EXTERNAL):
-                    # x-default and hreflang use the preview host, already allowed
+                    # x-default and hreflang use the site host, already allowed
                     errors.append(f"{rel}: unexpected external URL {link}")
                 continue
             target = resolve(page, link)
