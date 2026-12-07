@@ -33,8 +33,9 @@ ALLOWED_EXTERNAL = (
     "tel:",
     "#",
 )
-# Storage / tracking APIs should not appear in first-party JS.
-STORAGE = re.compile(r"localStorage|sessionStorage|document\.cookie|googleapis|gstatic|gtag|analytics|hotjar|facebook\.net|unpkg|jsdelivr|fonts\.google", re.I)
+# Storage / tracking APIs should not appear in first-party JS. The one exception is
+# localStorage for the visitor's own light/dark choice, key "ab-theme" (see check_theme).
+STORAGE = re.compile(r"sessionStorage|document\.cookie|googleapis|gstatic|gtag|analytics|hotjar|facebook\.net|unpkg|jsdelivr|fonts\.google", re.I)
 
 
 class PageParser(HTMLParser):
@@ -86,6 +87,35 @@ def resolve(page: Path, link: str) -> Path | None:
     if not link or link.startswith(("#", "mailto:", "tel:", "http://", "https:")):
         return None
     return (page.parent / link.split("#", 1)[0]).resolve()
+
+
+def check_theme(pages) -> list[str]:
+    """Light/dark toggle: only the theme key may use localStorage, dark blocks stay in sync, every page has the button."""
+    errors = []
+    js = (ROOT / "assets" / "site.js").read_text(encoding="utf-8")
+    uses = len(re.findall(r"localStorage", js))
+    keyed = re.findall(r"localStorage\.(?:get|set|remove)Item\(\s*'([^']+)'", js)
+    if uses != len(keyed) or any(k != "ab-theme" for k in keyed):
+        errors.append("assets/site.js: localStorage may only be used for the 'ab-theme' key")
+    css = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
+    media = re.search(r"@media \(prefers-color-scheme: dark\) \{\s*:root:not\(\[data-theme\]\) \{(.*?)\n  \}\n\}", css, re.S)
+    explicit = re.search(r':root\[data-theme="dark"\] \{(.*?)\n\}', css, re.S)
+    if not media or not explicit:
+        errors.append("assets/site.css: dark theme blocks not found")
+    else:
+        norm = lambda s: [ln.strip() for ln in s.strip().splitlines() if ln.strip()]
+        if norm(media.group(1)) != norm(explicit.group(1)):
+            errors.append("assets/site.css: the two dark theme blocks (media query and data-theme) differ")
+    for page in pages:
+        text = page.read_text(encoding="utf-8")
+        rel = page.relative_to(ROOT)
+        if "data-theme-toggle" not in text or 'data-label-dark="' not in text:
+            errors.append(f"{rel}: theme toggle button missing")
+        if "'ab-theme'" not in text.split("</head>")[0]:
+            errors.append(f"{rel}: theme init script missing from head")
+        if "aurabridge-logo-light.png" not in text:
+            errors.append(f"{rel}: light logo variant missing")
+    return errors
 
 
 def main() -> int:
@@ -150,6 +180,8 @@ def main() -> int:
             errors.append(f"{path.relative_to(ROOT)}: tracking or third-party pattern")
         if FORBIDDEN.search(text):
             errors.append(f"{path.relative_to(ROOT)}: forbidden term")
+
+    errors.extend(check_theme(pages))
 
     # required pages
     for name in ("legal.html", "privacy.html", "zh/legal.html", "fr/privacy.html", "de/legal.html", "es/privacy.html"):

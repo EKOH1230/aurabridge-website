@@ -60,6 +60,17 @@ _FLAG_SVG = {
 }
 
 
+# Runs in <head> before the stylesheet so the page never flashes the wrong theme.
+# Saved choice (localStorage "ab-theme") wins, otherwise the system preference.
+THEME_INIT = (
+    "(function(){var d=document.documentElement,t=null;"
+    "try{t=localStorage.getItem('ab-theme')}catch(e){}"
+    "if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}"
+    "d.setAttribute('data-theme',t);"
+    "var m=document.querySelector('meta[name=theme-color]');"
+    "if(m)m.setAttribute('content',t==='dark'?'#0b1a29':'#123f61')})();"
+)
+
 def lang_flag_label(code: str) -> str:
     return (
         f'<span class="lang-flag" aria-hidden="true">{_FLAG_SVG[code]}</span>'
@@ -249,6 +260,7 @@ def header(lang: str, filename: str, nested: bool = False) -> str:
     u = UI[lang]
     cur = current_dir(lang, nested)
     logo = asset(lang, "assets/aurabridge-logo.png", nested)
+    logo_light = asset(lang, "assets/aurabridge-logo-light.png", nested)
     css = asset(lang, "assets/site.css", nested)
     js = asset(lang, "assets/site.js", nested)
     fav = asset(lang, "assets/favicon.svg", nested)
@@ -288,13 +300,14 @@ def header(lang: str, filename: str, nested: bool = False) -> str:
     return f'''  <a class="skip-link" href="#main">{esc(u["skip"])}</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="{home}" aria-label="{esc(u["home"])} — AuraBridge"><img src="{logo}" alt="AuraBridge" width="1319" height="400"></a>
+      <a class="brand" href="{home}" aria-label="{esc(u["home"])} — AuraBridge"><img class="brand__logo brand__logo--light" src="{logo}" alt="AuraBridge" width="1319" height="400"><img class="brand__logo brand__logo--dark" src="{logo_light}" alt="AuraBridge" width="1319" height="400"></a>
       <div class="header-end">
         <nav class="site-nav" id="site-nav" aria-label="{esc(u["nav_aria"])}" data-site-nav>{links}</nav>
         <div class="lang-switch" data-lang-switch>
           <button class="lang-switch__button" type="button" aria-expanded="false" aria-controls="lang-menu" aria-label="{esc(u["lang_aria"])}: {esc(LANG_LABEL[lang])}">{lang_flag_label(lang)}</button>
           <ul class="lang-switch__menu" id="lang-menu" hidden>{''.join(lang_items)}</ul>
         </div>
+        <button class="theme-toggle" type="button" aria-label="{esc(u["theme_to_dark"])}" title="{esc(u["theme_to_dark"])}" data-theme-toggle data-label-dark="{esc(u["theme_to_dark"])}" data-label-light="{esc(u["theme_to_light"])}"><svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg></button>
         <button class="menu-button" type="button" aria-label="{esc(u["menu_open"])}" aria-expanded="false" aria-controls="site-nav" data-menu-button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
       </div>
     </div>
@@ -386,7 +399,9 @@ def shell(lang: str, filename: str, title: str, description: str, body: str, nes
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="{esc(description)}">
-  <meta name="theme-color" content="#123f61">{hreflang_tags(filename)}
+  <meta name="theme-color" content="#123f61">
+  <meta name="color-scheme" content="light dark">
+  <script>{THEME_INIT}</script>{hreflang_tags(filename)}
   <title>{esc(title)}</title>
   <link rel="icon" type="image/svg+xml" href="{fav}">
   <link rel="stylesheet" href="{css}">
