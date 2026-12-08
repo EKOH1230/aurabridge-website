@@ -33,7 +33,7 @@ Headings use Source Serif 4 and body text uses Source Sans 3, both designed by A
 
 The site sets no cookies, uses no sessionStorage, and loads no analytics or other third-party resources. The only browser storage is the localStorage key `ab-theme` (the visitor's light/dark choice), which is exempt from consent as a user-requested interface setting, so no consent banner is shown. The quote form opens the visitor's email application with a pre-filled message to ohashi@brightbridgegroup.com, with no copy to any other address. Nothing is stored on the website itself.
 
-The legal texts live in `scripts/legal.py`. Facts only the company can supply are marked 【待补】. `scripts/check_site.py` checks that every page links to all four legal pages, that each quote form carries the privacy notice, and that no consent checkbox or cc address is used.
+The legal texts live in `scripts/legal.py`. Facts only the company can supply are left out until it decides them (listed in a TODO comment in `scripts/legal.py`). `scripts/check_site.py` fails if any placeholder appears. `scripts/check_site.py` checks that every page links to all four legal pages, that each quote form carries the privacy notice, and that no consent checkbox or cc address is used.
 
 Prices, certification marks, and treatment claims are not shown. No payment or account system is connected.
 
