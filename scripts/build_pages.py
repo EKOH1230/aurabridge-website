@@ -117,7 +117,7 @@ def asset(lang: str, path: str, nested: bool) -> str:
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from content import UI, PAGES
-from legal import legal_body, privacy_body
+from legal import BODIES, KINDS, LABELS, UPDATED, DESC, FORM_NOTICE, FILES
 from range_products import MODELS as RANGE_MODELS, DESC_SUFFIX, by_group
 
 KH2406 = [
@@ -333,10 +333,9 @@ def footer(lang: str, nested: bool = False) -> str:
     partnerships = here(lang, "partnerships.html", nested)
     products = here(lang, "products.html", nested)
     contact = here(lang, "contact.html", nested)
-    legal = here(lang, "legal.html", nested)
-    privacy = here(lang, "privacy.html", nested)
+    legal_links = "".join(f'<a href="{here(lang, FILES[k], nested)}">{esc(LABELS[lang][k])}</a>' for k in KINDS)
     home = here(lang, "index.html", nested)
-    return f'''  <footer class="site-footer"><div class="container footer-main"><div><a class="footer-brand" href="{home}">AuraBridge</a><p>{esc(u["footer_brand"])}</p><p class="footer-parent"><a href="https://www.brightbridgegroup.com" target="_blank" rel="noopener noreferrer">{esc(u["footer_parent"])}<span class="visually-hidden">{esc(u["new_tab"])}</span></a></p><p class="footer-address"><span class="address-label">{esc(u["addr_mainland"])}</span>{esc(u["mainland"])}</p><p class="footer-address"><span class="address-label">{esc(u["addr_holding"])}</span>{esc(u["holding"])}</p><div class="footer-links footer-contact"><a href="mailto:ohashi@brightbridgegroup.com">ohashi@brightbridgegroup.com</a><a href="tel:+8676989399795">+86 769 8939 9795</a></div></div><div><h3>{esc(u["explore"])}</h3><div class="footer-links"><a href="{about}">{esc(u["about"])}</a><a href="{partnerships}">{esc(u["partnerships"])}</a><a href="{products}">{esc(u["products"])}</a></div></div><div><h3>{esc(u["information"])}</h3><div class="footer-links"><a href="{contact}">{esc(u["contact"])}</a><a href="{legal}">{esc(u["legal"])}</a><a href="{privacy}">{esc(u["privacy"])}</a></div></div></div><div class="container footer-bottom"><span>© 2026 AuraBridge</span><span>Hong Kong Bright Bridge Group Co., Limited</span></div></footer>
+    return f'''  <footer class="site-footer"><div class="container footer-main"><div><a class="footer-brand" href="{home}">AuraBridge</a><p>{esc(u["footer_brand"])}</p><p class="footer-parent"><a href="https://www.brightbridgegroup.com" target="_blank" rel="noopener noreferrer">{esc(u["footer_parent"])}<span class="visually-hidden">{esc(u["new_tab"])}</span></a></p><p class="footer-address"><span class="address-label">{esc(u["addr_mainland"])}</span>{esc(u["mainland"])}</p><p class="footer-address"><span class="address-label">{esc(u["addr_holding"])}</span>{esc(u["holding"])}</p><div class="footer-links footer-contact"><a href="mailto:ohashi@brightbridgegroup.com">ohashi@brightbridgegroup.com</a><a href="tel:+8676989399795">+86 769 8939 9795</a></div></div><div><h3>{esc(u["explore"])}</h3><div class="footer-links"><a href="{about}">{esc(u["about"])}</a><a href="{partnerships}">{esc(u["partnerships"])}</a><a href="{products}">{esc(u["products"])}</a></div></div><div><h3>{esc(u["information"])}</h3><div class="footer-links"><a href="{contact}">{esc(u["contact"])}</a>{legal_links}</div></div></div><div class="container footer-bottom"><span>© 2026 AuraBridge</span><span>Hong Kong Bright Bridge Group Co., Limited</span></div></footer>
 <button class="back-to-top" type="button" data-back-to-top hidden aria-label="{esc(u["back_top"])}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></button>'''
 
 
@@ -344,7 +343,7 @@ def quote_form(lang: str, nested: bool = False, selected: str | None = None) -> 
     u = UI[lang]
     privacy = here(lang, "privacy.html", nested)
     link = f'<a href="{privacy}">{esc(u["privacy_link"])}</a>'
-    notice = u["quote_privacy"].replace("{link}", link)
+    notice = esc(FORM_NOTICE[lang]).replace("{link}", link)
     options = [
         ("", u["select_product"]),
         ("KH-2406", u["p_kh2406"]),
@@ -750,16 +749,11 @@ def build_details(lang: str) -> None:
 
 
 def build_legalish(lang: str, kind: str) -> None:
-    c, u = PAGES[lang], UI[lang]
-    if kind == "legal":
-        filename, title, desc, h1, updated, inner = "legal.html", c["legal_title"], c["legal_desc"], c["legal_h1"], c["legal_updated"], legal_body(lang)
-        crumb = u["legal"]
-    else:
-        filename, title, desc, h1, updated, inner = "privacy.html", c["privacy_title"], c["privacy_desc"], c["privacy_h1"], c["privacy_updated"], privacy_body(lang)
-        crumb = u["privacy"]
-    body = f'''    <section class="page-hero"><div class="container">{breadcrumb(lang, False, (None, crumb))}<h1>{esc(h1)}</h1><p>{esc(updated)}</p></div></section>
-    <section class="section"><div class="container legal-prose">{inner}<p class="font-note">{esc(c["font_note"])}</p></div></section>'''
-    write(lang, filename, shell(lang, filename, title, desc, body))
+    label = LABELS[lang][kind]
+    filename = FILES[kind]
+    body = f'''    <section class="page-hero"><div class="container">{breadcrumb(lang, False, (None, label))}<h1>{esc(label)}</h1><p>{esc(UPDATED[lang])}</p></div></section>
+    <section class="section"><div class="container legal-prose">{BODIES[kind](lang)}</div></section>'''
+    write(lang, filename, shell(lang, filename, f"{label} — AuraBridge", DESC[lang][kind], body))
 
 
 def main() -> None:
@@ -770,8 +764,8 @@ def main() -> None:
         build_products(lang)
         build_contact(lang)
         build_details(lang)
-        build_legalish(lang, "legal")
-        build_legalish(lang, "privacy")
+        for kind in KINDS:
+            build_legalish(lang, kind)
         print("built", lang)
 
 
