@@ -44,6 +44,9 @@ ALLOWED_EXTERNAL = (
 # Storage / tracking APIs should not appear in first-party JS. The one exception is
 # localStorage for the visitor's own light/dark choice, key "ab-theme" (see check_theme).
 LEGAL_FILES = ("legal.html", "privacy.html", "cookies.html", "terms.html")
+# No page or script may show a "to be completed" placeholder. Pending company facts are omitted
+# from the pages and listed in the TODO comment at the top of scripts/legal.py.
+PLACEHOLDER = re.compile(r"待补|待補|todo-gap|\bTODO\b|\bTBD\b|\[à compléter\]|\[to be completed\]", re.I)
 STORAGE = re.compile(r"sessionStorage|document\.cookie|googleapis|gstatic|gtag|analytics|hotjar|facebook\.net|unpkg|jsdelivr|fonts\.google", re.I)
 
 
@@ -196,6 +199,21 @@ def main() -> int:
             errors.append(f"{path.relative_to(ROOT)}: forbidden term")
 
     errors.extend(check_theme(pages))
+
+    for path in list(pages) + [ROOT / "assets" / "site.js", ROOT / "assets" / "site.css"]:
+        text = path.read_text(encoding="utf-8")
+        if path.suffix == ".html":
+            text = re.sub(r"<script\b.*?</script>", "", text, flags=re.S)
+        if path.suffix == ".css":
+            # styling hooks only (no visible text): the unused .todo-gap highlight and its --todo-* colour variables
+            text = re.sub(r"todo-gap|--todo-(?:bg|ink)", "", text)
+        m = PLACEHOLDER.search(text)
+        if m:
+            errors.append(f"{path.relative_to(ROOT)}: placeholder text '{m.group(0)}'")
+    for lang_dir in ("", "zh/", "fr/", "de/", "es/"):
+        legal = (ROOT / f"{lang_dir}legal.html").read_text(encoding="utf-8")
+        if ("HONG KONG, CHINA" not in legal) and ("中国香港荃湾沙咀道1号环球广场6楼617A室" not in legal):
+            errors.append(f"{lang_dir}legal.html: registered office missing")
 
     # required pages
     for folder in ("", "zh/", "fr/", "de/", "es/"):

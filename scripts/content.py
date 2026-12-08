@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 """User-facing copy for the AuraBridge preview, in five languages."""
 
-TODO = '<mark class="todo-gap">【待补】</mark>'
 
 # Shared chrome and repeated UI.
 UI = {
@@ -24,7 +23,7 @@ UI = {
     "addr_mainland": "Mainland office",
     "addr_holding": "Holding company",
     "mainland": "Unit 601 TianYue Plaza 9th Building, Vanke TianKong Zhi Cheng, No.871 Song Fo Road, Dalang Town, Dong Guan City, Guang Dong, Mainland China",
-    "holding": "FLAT/RM 617A 6/F, GLOBAL PLAZA NO. 1, SHA TSUI ROAD, TSUEN WAN, HONG KONG",
+    "holding": "FLAT/RM 617A 6/F, GLOBAL PLAZA NO. 1, SHA TSUI ROAD, TSUEN WAN, HONG KONG, CHINA",
     "explore": "Explore",
     "information": "Information",
     "quote_eyebrow": "Request a quote",
@@ -78,7 +77,7 @@ UI = {
     "addr_mainland": "中国大陆办事处",
     "addr_holding": "控股公司",
     "mainland": "Unit 601 TianYue Plaza 9th Building, Vanke TianKong Zhi Cheng, No.871 Song Fo Road, Dalang Town, Dong Guan City, Guang Dong, Mainland China",
-    "holding": "FLAT/RM 617A 6/F, GLOBAL PLAZA NO. 1, SHA TSUI ROAD, TSUEN WAN, HONG KONG",
+    "holding": "中国香港荃湾沙咀道1号环球广场6楼617A室",
     "explore": "浏览",
     "information": "信息",
     "quote_eyebrow": "索取报价",
@@ -132,7 +131,7 @@ UI = {
     "addr_mainland": "Bureau en Chine continentale",
     "addr_holding": "Société holding",
     "mainland": "Unit 601 TianYue Plaza 9th Building, Vanke TianKong Zhi Cheng, No.871 Song Fo Road, Dalang Town, Dong Guan City, Guang Dong, Mainland China",
-    "holding": "FLAT/RM 617A 6/F, GLOBAL PLAZA NO. 1, SHA TSUI ROAD, TSUEN WAN, HONG KONG",
+    "holding": "FLAT/RM 617A 6/F, GLOBAL PLAZA NO. 1, SHA TSUI ROAD, TSUEN WAN, HONG KONG, CHINA",
     "explore": "Explorer",
     "information": "Informations",
     "quote_eyebrow": "Demander un devis",
@@ -186,7 +185,7 @@ UI = {
     "addr_mainland": "Büro in Festlandchina",
     "addr_holding": "Holdinggesellschaft",
     "mainland": "Unit 601 TianYue Plaza 9th Building, Vanke TianKong Zhi Cheng, No.871 Song Fo Road, Dalang Town, Dong Guan City, Guang Dong, Mainland China",
-    "holding": "FLAT/RM 617A 6/F, GLOBAL PLAZA NO. 1, SHA TSUI ROAD, TSUEN WAN, HONG KONG",
+    "holding": "FLAT/RM 617A 6/F, GLOBAL PLAZA NO. 1, SHA TSUI ROAD, TSUEN WAN, HONG KONG, CHINA",
     "explore": "Entdecken",
     "information": "Informationen",
     "quote_eyebrow": "Angebot anfordern",
@@ -240,7 +239,7 @@ UI = {
     "addr_mainland": "Oficina en China continental",
     "addr_holding": "Sociedad holding",
     "mainland": "Unit 601 TianYue Plaza 9th Building, Vanke TianKong Zhi Cheng, No.871 Song Fo Road, Dalang Town, Dong Guan City, Guang Dong, Mainland China",
-    "holding": "FLAT/RM 617A 6/F, GLOBAL PLAZA NO. 1, SHA TSUI ROAD, TSUEN WAN, HONG KONG",
+    "holding": "FLAT/RM 617A 6/F, GLOBAL PLAZA NO. 1, SHA TSUI ROAD, TSUEN WAN, HONG KONG, CHINA",
     "explore": "Explorar",
     "information": "Información",
     "quote_eyebrow": "Solicitar un presupuesto",

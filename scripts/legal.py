@@ -1,15 +1,19 @@
 # -*- coding: utf-8 -*-
 """Legal notice, privacy policy, cookie policy and terms of use, in five languages.
 
-Facts only the company knows are marked 【待补】 (TODO). Do not fill them from outside sources.
 The privacy and cookie wording describes what the site was found to do on 8 December 2026:
 no cookies, no sessionStorage, no third-party requests, one localStorage key ("ab-theme"),
 and a quote form that only prepares an email in the visitor's own mail application.
 """
+# TODO (company to decide, 2026-12-08 "这些都先待定"): Hong Kong Companies Registry number, share capital, EU VAT number,
+# director of publication (FR LCEN art. 6; DE § 18 MStV responsible person), rights of use for product photos,
+# data protection officer, EU/UK Article 27 representative, Article 46 safeguards for transfers to Hong Kong/mainland China,
+# governing law and jurisdiction. These are omitted from the pages until known; do not invent them and do not add placeholders.
 
-TODO = '<mark class="todo-gap">【待补】</mark>'
 COMPANY = "Hong Kong Bright Bridge Group Co., Limited"
-HOLDING = "FLAT/RM 617A 6/F, GLOBAL PLAZA NO. 1, SHA TSUI ROAD, TSUEN WAN, HONG KONG"
+# Registered office of the company since 2026-10-20.
+HOLDING = "FLAT/RM 617A 6/F, GLOBAL PLAZA NO. 1, SHA TSUI ROAD, TSUEN WAN, HONG KONG, CHINA"
+HOLDING_ZH = "中国香港荃湾沙咀道1号环球广场6楼617A室"
 MAIL = "ohashi@brightbridgegroup.com"
 PHONE = '<a href="tel:+8676989399795">+86 769 8939 9795</a>'
 DOMAIN = "aurabridge.co"
@@ -96,7 +100,6 @@ FORM_NOTICE = {
 
 
 def legal_body(lang: str) -> str:
-    t = TODO
     L = LABELS[lang]
     if lang == "fr":
         return f"""
@@ -106,28 +109,23 @@ def legal_body(lang: str) -> str:
 <ul>
 <li>Forme juridique : société à responsabilité limitée par actions (<span lang="en">company limited by shares</span>) de droit de Hong Kong</li>
 <li>Siège social : {HOLDING}</li>
-<li>Numéro d’immatriculation au registre des sociétés de Hong Kong (<span lang="en">Companies Registry</span>) : {t}</li>
-<li>Capital social : {t}</li>
-<li>Numéro de TVA intracommunautaire, le cas échéant : {t}</li>
 <li>Courriel : {M}</li>
 <li>Téléphone : {PHONE}</li>
 </ul>
-<h2>2. Directeur de la publication</h2>
-<p>Directeur de la publication : {t}</p>
-<h2>3. Hébergeur</h2>
+<h2>2. Hébergeur</h2>
 <p>Le Site est hébergé par le service GitHub Pages de {GH_ADDR.replace("United States", "États-Unis")}.</p>
 <p>Contact : formulaire d’assistance {a(GH_SUPPORT)}. GitHub indique ne pas proposer d’assistance téléphonique. Site : {a("https://pages.github.com")}.</p>
-<h2>4. Propriété intellectuelle</h2>
+<h2>3. Propriété intellectuelle</h2>
 <p>La structure du Site, ses textes, le nom et le logo AuraBridge, ainsi que les photographies et autres éléments qui y figurent sont protégés par le droit de la propriété intellectuelle. Toute reproduction, représentation, adaptation ou diffusion, totale ou partielle, sans l’autorisation écrite préalable de {COMPANY} est interdite, sous réserve des exceptions prévues par la loi, notamment à l’article L. 122-5 du Code de la propriété intellectuelle.</p>
-<h2>5. Crédits : images et polices</h2>
+<h2>4. Crédits : images et polices</h2>
 <ul>
-<li>Photographies des produits : elles représentent les modèles de la gamme et proviennent de {COMPANY} et de ses fournisseurs. Droits d’utilisation : {t}</li>
+<li>Photographies des produits : elles représentent les modèles de la gamme AuraBridge.</li>
 <li>Le Site n’utilise pas de banque d’images tierce.</li>
 <li>Polices : Source Serif 4 et Source Sans 3, conçues par Adobe et diffusées sous licence SIL Open Font License, version 1.1, hébergées sur le Site.</li>
 </ul>
-<h2>6. Signalement d’un contenu</h2>
+<h2>5. Signalement d’un contenu</h2>
 <p>Pour signaler un contenu que vous estimez illicite, écrivez à {M} en précisant la page concernée et le motif du signalement.</p>
-<h2>7. Données personnelles et cookies</h2>
+<h2>6. Données personnelles et cookies</h2>
 <p>Le traitement des données personnelles est décrit dans la {a(FILES["privacy"], L["privacy"].lower())} et l’usage du stockage dans le navigateur dans la {a(FILES["cookies"], L["cookies"].lower())}. L’utilisation du Site est régie par les {a(FILES["terms"], L["terms"].lower())}.</p>
 """
     if lang == "en":
@@ -138,28 +136,23 @@ def legal_body(lang: str) -> str:
 <ul>
 <li>Legal form: company limited by shares under the laws of Hong Kong</li>
 <li>Registered office: {HOLDING}</li>
-<li>Hong Kong Companies Registry number: {t}</li>
-<li>Share capital: {t}</li>
-<li>EU VAT number, if any: {t}</li>
 <li>Email: {M}</li>
 <li>Telephone: {PHONE}</li>
 </ul>
-<h2>2. Director of publication</h2>
-<p>Director of publication (<span lang="fr">directeur de la publication</span>): {t}</p>
-<h2>3. Host</h2>
+<h2>2. Host</h2>
 <p>The Site is hosted on the GitHub Pages service of {GH_ADDR}.</p>
 <p>Contact: support form at {a(GH_SUPPORT)}. GitHub states that it does not offer telephone support. Website: {a("https://pages.github.com")}.</p>
-<h2>4. Intellectual property</h2>
+<h2>3. Intellectual property</h2>
 <p>The structure of the Site, its texts, the AuraBridge name and logo, and the photographs and other material on it are protected by intellectual property law. Any reproduction, display, adaptation or distribution, in whole or in part, without the prior written permission of {COMPANY} is prohibited, except where the law allows it.</p>
-<h2>5. Credits: images and fonts</h2>
+<h2>4. Credits: images and fonts</h2>
 <ul>
-<li>Product photographs: they show the models in the range and come from {COMPANY} and its suppliers. Rights of use: {t}</li>
+<li>Product photographs: they show the models in the AuraBridge range.</li>
 <li>The Site does not use third-party stock images.</li>
 <li>Fonts: Source Serif 4 and Source Sans 3, designed by Adobe and licensed under the SIL Open Font License, Version 1.1, hosted on the Site.</li>
 </ul>
-<h2>6. Reporting content</h2>
+<h2>5. Reporting content</h2>
 <p>To report content you consider unlawful, write to {M}, stating the page concerned and the reason.</p>
-<h2>7. Personal data and cookies</h2>
+<h2>6. Personal data and cookies</h2>
 <p>How we handle personal data is described in the {a(FILES["privacy"], L["privacy"].lower())}, and browser storage in the {a(FILES["cookies"], L["cookies"].lower())}. Use of the Site is governed by the {a(FILES["terms"], L["terms"].lower())}.</p>
 """
     if lang == "de":
@@ -170,28 +163,23 @@ def legal_body(lang: str) -> str:
 <ul>
 <li>Rechtsform: Kapitalgesellschaft mit beschränkter Haftung (<span lang="en">company limited by shares</span>) nach dem Recht von Hongkong</li>
 <li>Sitz: {HOLDING}</li>
-<li>Registernummer beim Companies Registry Hongkong: {t}</li>
-<li>Gesellschaftskapital: {t}</li>
-<li>Umsatzsteuer-Identifikationsnummer, sofern vorhanden: {t}</li>
 <li>E-Mail: {M}</li>
 <li>Telefon: {PHONE}</li>
 </ul>
-<h2>2. Vertretungsberechtigt und inhaltlich verantwortlich</h2>
-<p>Vertretungsberechtigte Person und Verantwortlicher für den Inhalt nach § 18 Abs. 2 MStV (<span lang="fr">directeur de la publication</span>): {t}</p>
-<h2>3. Hosting</h2>
+<h2>2. Hosting</h2>
 <p>Die Website wird über den Dienst GitHub Pages von {GH_ADDR.replace("United States", "USA")} bereitgestellt.</p>
 <p>Kontakt: Supportformular unter {a(GH_SUPPORT)}. Nach eigenen Angaben bietet GitHub keinen telefonischen Support an. Website: {a("https://pages.github.com")}.</p>
-<h2>4. Geistiges Eigentum</h2>
+<h2>3. Geistiges Eigentum</h2>
 <p>Aufbau, Texte, Name und Logo AuraBridge sowie Fotos und sonstige Inhalte der Website sind urheber- bzw. kennzeichenrechtlich geschützt. Jede vollständige oder teilweise Vervielfältigung, Bearbeitung, Verbreitung oder öffentliche Wiedergabe ohne vorherige schriftliche Zustimmung von {COMPANY} ist untersagt, soweit das Gesetz sie nicht ausdrücklich erlaubt.</p>
-<h2>5. Bild- und Schriftnachweise</h2>
+<h2>4. Bild- und Schriftnachweise</h2>
 <ul>
-<li>Produktfotos: Sie zeigen die Modelle des Sortiments und stammen von {COMPANY} und ihren Lieferanten. Nutzungsrechte: {t}</li>
+<li>Produktfotos: Sie zeigen die Modelle des AuraBridge-Sortiments.</li>
 <li>Die Website verwendet keine Bilder aus Stock-Datenbanken Dritter.</li>
 <li>Schriften: Source Serif 4 und Source Sans 3, entworfen von Adobe, lizenziert unter der SIL Open Font License, Version 1.1, auf der Website selbst gehostet.</li>
 </ul>
-<h2>6. Meldung von Inhalten</h2>
+<h2>5. Meldung von Inhalten</h2>
 <p>Wenn Sie einen Inhalt für rechtswidrig halten, schreiben Sie bitte an {M} und nennen Sie die betroffene Seite und den Grund.</p>
-<h2>7. Datenschutz und Cookies</h2>
+<h2>6. Datenschutz und Cookies</h2>
 <p>Die Verarbeitung personenbezogener Daten ist in der {a(FILES["privacy"], L["privacy"])} beschrieben, die Nutzung des Browserspeichers in der {a(FILES["cookies"], L["cookies"])}. Für die Nutzung der Website gelten die {a(FILES["terms"], L["terms"])}.</p>
 """
     if lang == "es":
@@ -202,28 +190,23 @@ def legal_body(lang: str) -> str:
 <ul>
 <li>Forma jurídica: sociedad de responsabilidad limitada por acciones (<span lang="en">company limited by shares</span>) conforme al Derecho de Hong Kong</li>
 <li>Domicilio social: {HOLDING}</li>
-<li>Número de inscripción en el registro mercantil de Hong Kong (<span lang="en">Companies Registry</span>): {t}</li>
-<li>Capital social: {t}</li>
-<li>Número de IVA intracomunitario, en su caso: {t}</li>
 <li>Correo electrónico: {M}</li>
 <li>Teléfono: {PHONE}</li>
 </ul>
-<h2>2. Director de la publicación</h2>
-<p>Director de la publicación (<span lang="fr">directeur de la publication</span>): {t}</p>
-<h2>3. Alojamiento</h2>
+<h2>2. Alojamiento</h2>
 <p>El Sitio está alojado en el servicio GitHub Pages de {GH_ADDR.replace("United States", "Estados Unidos")}.</p>
 <p>Contacto: formulario de soporte en {a(GH_SUPPORT)}. GitHub indica que no ofrece asistencia telefónica. Sitio web: {a("https://pages.github.com")}.</p>
-<h2>4. Propiedad intelectual</h2>
+<h2>3. Propiedad intelectual</h2>
 <p>La estructura del Sitio, sus textos, el nombre y el logotipo AuraBridge, así como las fotografías y demás elementos que contiene, están protegidos por la normativa de propiedad intelectual e industrial. Queda prohibida su reproducción, distribución, comunicación pública o transformación, total o parcial, sin la autorización previa y por escrito de {COMPANY}, salvo en los casos permitidos por la ley.</p>
-<h2>5. Créditos: imágenes y tipografías</h2>
+<h2>4. Créditos: imágenes y tipografías</h2>
 <ul>
-<li>Fotografías de productos: muestran los modelos de la gama y proceden de {COMPANY} y de sus proveedores. Derechos de uso: {t}</li>
+<li>Fotografías de productos: muestran los modelos de la gama AuraBridge.</li>
 <li>El Sitio no utiliza bancos de imágenes de terceros.</li>
 <li>Tipografías: Source Serif 4 y Source Sans 3, diseñadas por Adobe y distribuidas bajo la SIL Open Font License, versión 1.1, alojadas en el propio Sitio.</li>
 </ul>
-<h2>6. Comunicación de contenidos</h2>
+<h2>5. Comunicación de contenidos</h2>
 <p>Para comunicar un contenido que considere ilícito, escriba a {M} indicando la página afectada y el motivo.</p>
-<h2>7. Datos personales y cookies</h2>
+<h2>6. Datos personales y cookies</h2>
 <p>El tratamiento de datos personales se describe en la {a(FILES["privacy"], L["privacy"].lower())} y el uso del almacenamiento del navegador en la {a(FILES["cookies"], L["cookies"].lower())}. El uso del Sitio se rige por las {a(FILES["terms"], L["terms"].lower())}.</p>
 """
     # zh
@@ -233,29 +216,24 @@ def legal_body(lang: str) -> str:
 <p>本站由 {COMPANY} 发布，该公司经营 AuraBridge 品牌。</p>
 <ul>
 <li>法律形式：依香港法律设立的股份有限公司（company limited by shares）</li>
-<li>注册地址：{HOLDING}</li>
-<li>香港公司注册处注册编号：{t}</li>
-<li>股本：{t}</li>
-<li>欧盟增值税号（如有）：{t}</li>
+<li>注册地址：{HOLDING_ZH}</li>
 <li>邮箱：{M}</li>
 <li>电话：{PHONE}</li>
 </ul>
-<h2>2. 出版负责人</h2>
-<p>出版负责人（directeur de la publication）：{t}</p>
-<h2>3. 托管方</h2>
+<h2>2. 托管方</h2>
 <p>本站托管于 GitHub Pages 服务，运营方为 {GH_ADDR}。</p>
 <p>联系方式：支持表单 {a(GH_SUPPORT)}。GitHub 表示不提供电话支持。网站：{a("https://pages.github.com")}。</p>
-<h2>4. 知识产权</h2>
+<h2>3. 知识产权</h2>
 <p>本站的结构、文字、AuraBridge 名称和标识，以及站内照片和其他内容均受知识产权法保护。除法律允许的情形外，未经 {COMPANY} 事先书面许可，不得全部或部分复制、展示、改编或传播。</p>
-<h2>5. 图片和字体来源</h2>
+<h2>4. 图片和字体来源</h2>
 <ul>
-<li>产品照片：展示本系列各型号，来自 {COMPANY} 及其供应商。使用授权：{t}</li>
+<li>产品照片：展示 AuraBridge 系列各型号。</li>
 <li>本站不使用第三方图库图片。</li>
 <li>字体：Source Serif 4 与 Source Sans 3，由 Adobe 设计，依据 SIL Open Font License 1.1 授权，由本站自行托管。</li>
 </ul>
-<h2>6. 内容举报</h2>
+<h2>5. 内容举报</h2>
 <p>如您认为本站某项内容违法，请写信至 {M}，并说明所涉页面和理由。</p>
-<h2>7. 个人数据与 Cookie</h2>
+<h2>6. 个人数据与 Cookie</h2>
 <p>个人数据的处理方式见{a(FILES["privacy"], L["privacy"])}，浏览器存储的使用见{a(FILES["cookies"], L["cookies"])}。本站的使用受{a(FILES["terms"], L["terms"])}约束。</p>
 """
 
@@ -266,7 +244,6 @@ def legal_body(lang: str) -> str:
 
 
 def privacy_body(lang: str) -> str:
-    t = TODO
     L = LABELS[lang]
     ck = FILES["cookies"]
     if lang == "fr":
@@ -276,8 +253,6 @@ def privacy_body(lang: str) -> str:
 <ul>
 <li>Responsable du traitement : {COMPANY}, {HOLDING}</li>
 <li>Contact pour toute question relative à vos données : {M}</li>
-<li>Délégué à la protection des données (DPO), si la société en a désigné un : {t}</li>
-<li>Représentant dans l’Union européenne (article 27 du RGPD) et, le cas échéant, au Royaume-Uni (article 27 du UK GDPR) : {t}</li>
 </ul>
 <h2>2. Données traitées, finalités et bases légales</h2>
 <h3>2.1 Consultation du Site</h3>
@@ -315,10 +290,9 @@ def privacy_body(lang: str) -> str:
 <ul>
 <li>Hong Kong : la société étant établie à Hong Kong, votre e-mail est reçu et traité hors de l’EEE. Hong Kong ne fait pas l’objet d’une décision d’adéquation de la Commission européenne.</li>
 <li>République populaire de Chine : la messagerie de la société y est hébergée. La Chine ne fait pas l’objet d’une décision d’adéquation.</li>
-<li>Garanties appliquées à ces transferts (article 46 du RGPD) : {t}</li>
 <li>États-Unis : GitHub indique adhérer au cadre de protection des données UE–États-Unis (Data Privacy Framework), qui fait l’objet d’une décision d’adéquation de la Commission européenne du 10 juillet 2023, et recourir aux clauses contractuelles types adoptées par la décision d’exécution (UE) 2021/914.</li>
 </ul>
-<p>Vous pouvez obtenir des informations sur ces garanties en écrivant à {M}.</p>
+<p>Vous pouvez nous demander des informations sur ces transferts en écrivant à {M}.</p>
 <h2>6. Vos droits</h2>
 <p>Dans les conditions prévues par le RGPD, vous disposez des droits suivants :</p>
 <ul>
@@ -349,8 +323,6 @@ def privacy_body(lang: str) -> str:
 <ul>
 <li>Controller: {COMPANY}, {HOLDING}</li>
 <li>Contact for any question about your data: {M}</li>
-<li>Data protection officer (DPO), if the company has appointed one: {t}</li>
-<li>Representative in the European Union (Article 27 GDPR) and, where applicable, in the United Kingdom (Article 27 UK GDPR): {t}</li>
 </ul>
 <h2>2. Data we process, purposes and legal bases</h2>
 <h3>2.1 Visiting the Site</h3>
@@ -388,10 +360,9 @@ def privacy_body(lang: str) -> str:
 <ul>
 <li>Hong Kong: the company is established in Hong Kong, so your email is received and handled outside the EEA. Hong Kong is not covered by a European Commission adequacy decision.</li>
 <li>People’s Republic of China: the company’s mailbox is hosted there. China is not covered by an adequacy decision.</li>
-<li>Safeguards applied to these transfers (Article 46 GDPR): {t}</li>
 <li>United States: GitHub states that it adheres to the EU-U.S. Data Privacy Framework, covered by a European Commission adequacy decision of 10 July 2023, and uses the standard contractual clauses adopted by Commission Implementing Decision (EU) 2021/914.</li>
 </ul>
-<p>You can obtain information about these safeguards by writing to {M}.</p>
+<p>You can ask us for information about these transfers by writing to {M}.</p>
 <h2>6. Your rights</h2>
 <p>Under the conditions set by the GDPR, you have the following rights:</p>
 <ul>
@@ -422,8 +393,6 @@ def privacy_body(lang: str) -> str:
 <ul>
 <li>Verantwortlicher: {COMPANY}, {HOLDING}</li>
 <li>Kontakt für alle Fragen zu Ihren Daten: {M}</li>
-<li>Datenschutzbeauftragter, sofern die Gesellschaft einen benannt hat: {t}</li>
-<li>Vertreter in der Europäischen Union (Art. 27 DSGVO) und gegebenenfalls im Vereinigten Königreich (Art. 27 UK GDPR): {t}</li>
 </ul>
 <h2>2. Verarbeitete Daten, Zwecke und Rechtsgrundlagen</h2>
 <h3>2.1 Besuch der Website</h3>
@@ -461,10 +430,9 @@ def privacy_body(lang: str) -> str:
 <ul>
 <li>Hongkong: Da die Gesellschaft in Hongkong ansässig ist, wird Ihre E-Mail außerhalb des EWR empfangen und bearbeitet. Für Hongkong besteht kein Angemessenheitsbeschluss der Europäischen Kommission.</li>
 <li>Volksrepublik China: Dort wird das Postfach der Gesellschaft gehostet. Für China besteht kein Angemessenheitsbeschluss.</li>
-<li>Garantien für diese Übermittlungen (Art. 46 DSGVO): {t}</li>
 <li>USA: GitHub gibt an, am EU-US-Datenschutzrahmen (Data Privacy Framework) teilzunehmen, für den ein Angemessenheitsbeschluss der Europäischen Kommission vom 10. Juli 2023 besteht, und die mit Durchführungsbeschluss (EU) 2021/914 erlassenen Standardvertragsklauseln zu verwenden.</li>
 </ul>
-<p>Informationen zu diesen Garantien erhalten Sie auf Anfrage an {M}.</p>
+<p>Informationen zu diesen Übermittlungen erhalten Sie auf Anfrage an {M}.</p>
 <h2>6. Ihre Rechte</h2>
 <p>Unter den Voraussetzungen der DSGVO haben Sie folgende Rechte:</p>
 <ul>
@@ -495,8 +463,6 @@ def privacy_body(lang: str) -> str:
 <ul>
 <li>Responsable: {COMPANY}, {HOLDING}</li>
 <li>Contacto para cualquier cuestión sobre sus datos: {M}</li>
-<li>Delegado de protección de datos (DPD), si la sociedad lo ha designado: {t}</li>
-<li>Representante en la Unión Europea (artículo 27 del RGPD) y, en su caso, en el Reino Unido (artículo 27 del UK GDPR): {t}</li>
 </ul>
 <h2>2. Datos tratados, finalidades y bases jurídicas</h2>
 <h3>2.1 Navegación por el Sitio</h3>
@@ -534,10 +500,9 @@ def privacy_body(lang: str) -> str:
 <ul>
 <li>Hong Kong: la sociedad está establecida en Hong Kong, por lo que su correo se recibe y se trata fuera del EEE. Hong Kong no cuenta con una decisión de adecuación de la Comisión Europea.</li>
 <li>República Popular China: allí se aloja el buzón de la sociedad. China no cuenta con una decisión de adecuación.</li>
-<li>Garantías aplicadas a estas transferencias (artículo 46 del RGPD): {t}</li>
 <li>Estados Unidos: GitHub indica que se adhiere al Marco de Privacidad de Datos UE-EE. UU. (Data Privacy Framework), objeto de una decisión de adecuación de la Comisión Europea de 10 de julio de 2023, y que utiliza las cláusulas contractuales tipo adoptadas por la Decisión de Ejecución (UE) 2021/914.</li>
 </ul>
-<p>Puede obtener información sobre estas garantías escribiendo a {M}.</p>
+<p>Puede pedirnos información sobre estas transferencias escribiendo a {M}.</p>
 <h2>6. Sus derechos</h2>
 <p>En las condiciones previstas en el RGPD, usted tiene los siguientes derechos:</p>
 <ul>
@@ -566,10 +531,8 @@ def privacy_body(lang: str) -> str:
 <p>本政策说明 {COMPANY} 如何依照欧盟《通用数据保护条例》（GDPR，第 2016/679 号条例）、法国 1978 年 1 月 6 日《信息与自由法》，以及针对英国境内人士的 UK GDPR，处理通过网站 {DOMAIN} 收到的个人数据。</p>
 <h2>1. 数据控制者</h2>
 <ul>
-<li>数据控制者：{COMPANY}，{HOLDING}</li>
+<li>数据控制者：{COMPANY}，{HOLDING_ZH}</li>
 <li>个人数据相关问题联系邮箱：{M}</li>
-<li>数据保护官（DPO，如公司已指定）：{t}</li>
-<li>欧盟代表（GDPR 第 27 条）及英国代表（如适用，UK GDPR 第 27 条）：{t}</li>
 </ul>
 <h2>2. 处理的数据、目的和法律依据</h2>
 <h3>2.1 浏览本站</h3>
@@ -607,10 +570,9 @@ def privacy_body(lang: str) -> str:
 <ul>
 <li>香港：公司设立于香港，因此您的邮件在欧洲经济区以外接收和处理。欧盟委员会未就香港作出充分性认定。</li>
 <li>中华人民共和国：公司邮箱托管于中国内地。欧盟委员会未就中国作出充分性认定。</li>
-<li>上述传输采用的保障措施（GDPR 第 46 条）：{t}</li>
 <li>美国：GitHub 表示其遵守欧盟—美国数据隐私框架（Data Privacy Framework，欧盟委员会已于 2023 年 7 月 10 日就该框架作出充分性认定），并使用欧盟委员会第 (EU) 2021/914 号实施决定通过的标准合同条款。</li>
 </ul>
-<p>如需了解这些保障措施，请写信至 {M}。</p>
+<p>如需了解这些传输的情况，请写信至 {M}。</p>
 <h2>6. 您的权利</h2>
 <p>在 GDPR 规定的条件下，您享有以下权利：</p>
 <ul>
@@ -787,7 +749,6 @@ def cookies_body(lang: str) -> str:
 
 
 def terms_body(lang: str) -> str:
-    t = TODO
     L = LABELS[lang]
     lg, pv, ck = FILES["legal"], FILES["privacy"], FILES["cookies"]
     if lang == "fr":
@@ -812,8 +773,6 @@ def terms_body(lang: str) -> str:
 <p>Voir la {a(pv, L["privacy"].lower())} et la {a(ck, L["cookies"].lower())}.</p>
 <h2>10. Modification des conditions</h2>
 <p>Nous pouvons modifier les présentes conditions à tout moment. La version applicable est celle en ligne au moment de votre visite ; la date de dernière mise à jour figure en haut de la page.</p>
-<h2>11. Droit applicable et juridiction compétente</h2>
-<p>Droit applicable et juridiction compétente : {t}</p>
 """
     if lang == "en":
         return f"""
@@ -837,8 +796,6 @@ def terms_body(lang: str) -> str:
 <p>See the {a(pv, L["privacy"].lower())} and the {a(ck, L["cookies"].lower())}.</p>
 <h2>10. Changes to these terms</h2>
 <p>We may change these terms at any time. The version that applies is the one online when you visit; the date of the last update is shown at the top of the page.</p>
-<h2>11. Governing law and jurisdiction</h2>
-<p>Governing law and competent courts: {t}</p>
 """
     if lang == "de":
         return f"""
@@ -862,8 +819,6 @@ def terms_body(lang: str) -> str:
 <p>Siehe {a(pv, L["privacy"])} und {a(ck, L["cookies"])}.</p>
 <h2>10. Änderungen</h2>
 <p>Wir können diese Bedingungen jederzeit ändern. Maßgeblich ist die zum Zeitpunkt Ihres Besuchs online abrufbare Fassung; das Datum der letzten Aktualisierung steht oben auf der Seite.</p>
-<h2>11. Anwendbares Recht und Gerichtsstand</h2>
-<p>Anwendbares Recht und Gerichtsstand: {t}</p>
 """
     if lang == "es":
         return f"""
@@ -887,8 +842,6 @@ def terms_body(lang: str) -> str:
 <p>Consulte la {a(pv, L["privacy"].lower())} y la {a(ck, L["cookies"].lower())}.</p>
 <h2>10. Modificación de las condiciones</h2>
 <p>Podemos modificar estas condiciones en cualquier momento. La versión aplicable es la publicada en el momento de su visita; la fecha de la última actualización figura al inicio de la página.</p>
-<h2>11. Ley aplicable y jurisdicción</h2>
-<p>Ley aplicable y tribunales competentes: {t}</p>
 """
     return f"""
 <h2>1. 适用范围</h2>
@@ -911,8 +864,6 @@ def terms_body(lang: str) -> str:
 <p>见{a(pv, L["privacy"])}和{a(ck, L["cookies"])}。</p>
 <h2>10. 条款变更</h2>
 <p>我们可随时修改本条款。适用的版本是您访问时在线发布的版本；最后更新日期显示在页面顶部。</p>
-<h2>11. 适用法律和管辖</h2>
-<p>适用法律和管辖法院：{t}</p>
 """
 
 

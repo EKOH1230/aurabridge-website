@@ -8,7 +8,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://ekoh1230.github.io/aurabridge-website"
-TODO = '<mark class="todo-gap">【待补】</mark>'
 LANGS = ("en", "zh", "fr", "de", "es")
 HREFLANG = {"en": "en", "zh": "zh-Hans", "fr": "fr", "de": "de", "es": "es"}
 HTML_LANG = {"en": "en", "zh": "zh-Hans", "fr": "fr", "de": "de", "es": "es"}
