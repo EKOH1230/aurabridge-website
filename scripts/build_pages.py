@@ -60,6 +60,17 @@ _FLAG_SVG = {
 }
 
 
+# Runs in <head> before the stylesheet so the page never flashes the wrong theme.
+# Saved choice (localStorage "ab-theme") wins, otherwise the system preference.
+THEME_INIT = (
+    "(function(){var d=document.documentElement,t=null;"
+    "try{t=localStorage.getItem('ab-theme')}catch(e){}"
+    "if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}"
+    "d.setAttribute('data-theme',t);"
+    "var m=document.querySelector('meta[name=theme-color]');"
+    "if(m)m.setAttribute('content',t==='dark'?'#0b1a29':'#123f61')})();"
+)
+
 def lang_flag_label(code: str) -> str:
     return (
         f'<span class="lang-flag" aria-hidden="true">{_FLAG_SVG[code]}</span>'
@@ -134,6 +145,19 @@ OB1600 = [
 KH2406_CARD = "assets/products/kh-2406/kh-2406-1-card.jpg"
 KH2307_CARD = "assets/product-images/kh-2307-1-card.jpg"
 OB1600_CARD = "assets/product-images/ob-1600-card.jpg"
+
+
+
+def asset_photo(lang: str, path: str, nested: bool) -> str:
+    return asset(lang, display_photo(path), nested)
+
+
+def display_photo(path: str) -> str:
+    """Use the transparent cut-out when scripts/cut_product_backgrounds.py made one."""
+    cut = Path(path).with_suffix(".png")
+    if (ROOT / cut).is_file():
+        return cut.as_posix()
+    return path
 
 
 def card_files(files, card_path: str):
@@ -249,6 +273,7 @@ def header(lang: str, filename: str, nested: bool = False) -> str:
     u = UI[lang]
     cur = current_dir(lang, nested)
     logo = asset(lang, "assets/aurabridge-logo.png", nested)
+    logo_light = asset(lang, "assets/aurabridge-logo-light.png", nested)
     css = asset(lang, "assets/site.css", nested)
     js = asset(lang, "assets/site.js", nested)
     fav = asset(lang, "assets/favicon.svg", nested)
@@ -288,13 +313,14 @@ def header(lang: str, filename: str, nested: bool = False) -> str:
     return f'''  <a class="skip-link" href="#main">{esc(u["skip"])}</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="{home}" aria-label="{esc(u["home"])} — AuraBridge"><img src="{logo}" alt="AuraBridge" width="1319" height="400"></a>
+      <a class="brand" href="{home}" aria-label="{esc(u["home"])} — AuraBridge"><img class="brand__logo brand__logo--light" src="{logo}" alt="AuraBridge" width="1319" height="400"><img class="brand__logo brand__logo--dark" src="{logo_light}" alt="AuraBridge" width="1319" height="400"></a>
       <div class="header-end">
         <nav class="site-nav" id="site-nav" aria-label="{esc(u["nav_aria"])}" data-site-nav>{links}</nav>
         <div class="lang-switch" data-lang-switch>
           <button class="lang-switch__button" type="button" aria-expanded="false" aria-controls="lang-menu" aria-label="{esc(u["lang_aria"])}: {esc(LANG_LABEL[lang])}">{lang_flag_label(lang)}</button>
           <ul class="lang-switch__menu" id="lang-menu" hidden>{''.join(lang_items)}</ul>
         </div>
+        <button class="theme-toggle" type="button" aria-label="{esc(u["theme_to_dark"])}" title="{esc(u["theme_to_dark"])}" data-theme-toggle data-label-dark="{esc(u["theme_to_dark"])}" data-label-light="{esc(u["theme_to_light"])}"><svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg></button>
         <button class="menu-button" type="button" aria-label="{esc(u["menu_open"])}" aria-expanded="false" aria-controls="site-nav" data-menu-button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
       </div>
     </div>
@@ -386,7 +412,9 @@ def shell(lang: str, filename: str, title: str, description: str, body: str, nes
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="{esc(description)}">
-  <meta name="theme-color" content="#123f61">{hreflang_tags(filename)}
+  <meta name="theme-color" content="#123f61">
+  <meta name="color-scheme" content="light dark">
+  <script>{THEME_INIT}</script>{hreflang_tags(filename)}
   <title>{esc(title)}</title>
   <link rel="icon" type="image/svg+xml" href="{fav}">
   <link rel="stylesheet" href="{css}">
@@ -445,14 +473,14 @@ def build_home(lang: str) -> None:
     about = here(lang, "about.html", nested)
     partnerships = here(lang, "partnerships.html", nested)
     contact = here(lang, "contact.html", nested)
-    img2406 = asset(lang, KH2406[0][0], nested)
+    img2406 = asset_photo(lang, KH2406[0][0], nested)
     # Graded still-life of kh-2406-4.jpg for the homepage hero only. Separate
     # desktop and mobile frames keep the full product in view (no crop).
     img2406_hero = asset(lang, "assets/products/kh-2406/kh-2406-4-hero-desktop.jpg", nested)
     img2406_hero_m = asset(lang, "assets/products/kh-2406/kh-2406-4-hero-mobile.jpg", nested)
-    img2406_card = asset(lang, KH2406_CARD, nested)
-    img2307_card = asset(lang, KH2307_CARD, nested)
-    img1600_card = asset(lang, OB1600_CARD, nested)
+    img2406_card = asset_photo(lang, KH2406_CARD, nested)
+    img2307_card = asset_photo(lang, KH2307_CARD, nested)
+    img1600_card = asset_photo(lang, OB1600_CARD, nested)
     body = f'''    <section class="hero">
       <div class="hero-media">
         <picture>
@@ -520,7 +548,7 @@ def thumbs(lang: str, files, alt_list, nested: bool, model: str, sizes: str) -> 
     c = PAGES[lang]
     buttons = []
     for i, ((path, w, h, _key), alt) in enumerate(zip(files, alt_list), start=1):
-        src = asset(lang, path, nested)
+        src = asset_photo(lang, path, nested)
         pressed = "true" if i == 1 else "false"
         label = c["show_photo"].format(n=i, total=len(files))
         buttons.append(
@@ -535,7 +563,7 @@ def product_card(lang: str, model: str, name_key: str, vendor: str, para: str, s
     nested = False
     href = here(lang, f"products/{model.lower()}.html", nested)
     main = files[0]
-    src = asset(lang, main[0], nested)
+    src = asset_photo(lang, main[0], nested)
     w, h = main[1], main[2]
     thumb_html = thumbs(lang, files, alt_list, nested, model, "48px")
     specs_html = "".join(f"<li>{esc(s)}</li>" for s in specs)
@@ -636,7 +664,7 @@ def build_contact(lang: str) -> None:
 def gallery_block(lang: str, files, alt_list, model: str) -> str:
     c = PAGES[lang]
     main = files[0]
-    src = asset(lang, main[0], True)
+    src = asset_photo(lang, main[0], True)
     w, h = main[1], main[2]
     thumbs_html = thumbs(lang, files, alt_list, True, model, "72px")
     return f'''        <div class="detail-gallery" data-gallery>

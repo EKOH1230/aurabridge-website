@@ -123,7 +123,7 @@ def privacy_body(lang: str) -> str:
 <p>Privacy contact: <a href="mailto:{PRIVACY_MAIL}">{PRIVACY_MAIL}</a></p>
 <p>European Union representative under Article 27 GDPR, if one is required: {t}</p>
 <h2>This site does not use cookies or trackers</h2>
-<p>This website does not set cookies, does not use local storage, and does not load analytics, advertising, social plugins, maps, or third-party font or script services. Fonts are hosted on this website. No cookie banner is shown, because the site itself does not deposit cookies.</p>
+<p>This website does not set cookies and does not load analytics, advertising, social plugins, maps, or third-party font or script services. Fonts are hosted on this website. The only item stored in your browser is your light or dark display choice, kept in local storage under the name “ab-theme” when you use the theme button in the header. It stays on your device, contains no personal data and is never sent to us. No cookie banner is shown, because the site itself does not deposit cookies.</p>
 <h2>Hosting</h2>
 <p>The site is hosted by GitHub, Inc. (GitHub Pages) in the United States. When you visit these pages, the host may process technical data such as IP addresses and server logs, under GitHub’s own terms and <a href="{GH_PRIVACY}">privacy statement</a>.</p>
 <p>We do not operate a user-account system on this site.</p>
@@ -155,7 +155,7 @@ def privacy_body(lang: str) -> str:
 <p>隐私联系邮箱：<a href="mailto:{PRIVACY_MAIL}">{PRIVACY_MAIL}</a></p>
 <p>如需根据《通用数据保护条例》（GDPR）第 27 条指定的欧盟代表：{t}</p>
 <h2>本站不使用 cookie 或追踪工具</h2>
-<p>本网站不设置 cookie，不使用本地存储（localStorage），也不加载分析、广告、社交插件、地图，或第三方字体与脚本服务。字体由本站自行托管。因为本站本身不存放 cookie，所以不显示 cookie 横幅。</p>
+<p>本网站不设置 cookie，也不加载分析、广告、社交插件、地图，或第三方字体与脚本服务。字体由本站自行托管。浏览器里唯一保存的内容，是你使用页眉主题按钮时选择的浅色或深色显示方式，以名称“ab-theme”存放在本地存储（localStorage）中。它只保存在你自己的设备上，不含个人信息，也不会发送给我们。因为本站本身不存放 cookie，所以不显示 cookie 横幅。</p>
 <h2>托管</h2>
 <p>本站由位于美国的 GitHub, Inc.（GitHub Pages）托管。您访问页面时，托管方可能根据其自身条款和<a href="{GH_PRIVACY}">隐私声明</a>处理 IP 地址和服务器日志等技术数据。</p>
 <p>本站不提供用户账户系统。</p>
@@ -187,7 +187,7 @@ def privacy_body(lang: str) -> str:
 <p>Contact confidentialité : <a href="mailto:{PRIVACY_MAIL}">{PRIVACY_MAIL}</a></p>
 <p>Représentant dans l’Union européenne au titre de l’article 27 du RGPD, s’il est requis : {t}</p>
 <h2>Ce site n’utilise ni cookies ni traceurs</h2>
-<p>Ce site ne dépose pas de cookies, n’utilise pas le stockage local (localStorage) et ne charge ni outil d’analyse, ni publicité, ni module social, ni carte, ni service tiers de polices ou de scripts. Les polices sont hébergées sur ce site. Aucun bandeau de cookies n’est affiché, car le site lui-même ne dépose pas de cookies.</p>
+<p>Ce site ne dépose pas de cookies et ne charge ni outil d’analyse, ni publicité, ni module social, ni carte, ni service tiers de polices ou de scripts. Les polices sont hébergées sur ce site. Le seul élément conservé dans votre navigateur est votre choix d’affichage clair ou sombre, enregistré dans le stockage local (localStorage) sous le nom « ab-theme » lorsque vous utilisez le bouton de thème de l’en-tête. Il reste sur votre appareil, ne contient aucune donnée personnelle et ne nous est jamais transmis. Aucun bandeau de cookies n’est affiché, car le site lui-même ne dépose pas de cookies.</p>
 <h2>Hébergement</h2>
 <p>Le site est hébergé par GitHub, Inc. (GitHub Pages) aux États-Unis. Lorsque vous consultez les pages, l’hébergeur peut traiter des données techniques telles que des adresses IP et des journaux de serveur, selon ses propres conditions et sa <a href="{GH_PRIVACY}">déclaration de confidentialité</a>.</p>
 <p>Nous n’exploitons pas de comptes utilisateurs sur ce site.</p>
@@ -219,7 +219,7 @@ def privacy_body(lang: str) -> str:
 <p>Kontakt für Datenschutz: <a href="mailto:{PRIVACY_MAIL}">{PRIVACY_MAIL}</a></p>
 <p>Vertreter in der Europäischen Union nach Artikel 27 DSGVO, sofern erforderlich: {t}</p>
 <h2>Diese Website verwendet keine Cookies oder Tracker</h2>
-<p>Diese Website setzt keine Cookies, nutzt keinen lokalen Speicher (localStorage) und lädt keine Analyse-, Werbe- oder Social-Plugins, keine Karten und keine Schrift- oder Skriptdienste Dritter. Die Schriften werden auf dieser Website gehostet. Es wird kein Cookie-Banner angezeigt, weil die Website selbst keine Cookies setzt.</p>
+<p>Diese Website setzt keine Cookies und lädt keine Analyse-, Werbe- oder Social-Plugins, keine Karten und keine Schrift- oder Skriptdienste Dritter. Die Schriften werden auf dieser Website gehostet. Das Einzige, was in Ihrem Browser gespeichert wird, ist Ihre Wahl der hellen oder dunklen Darstellung: Sie wird im lokalen Speicher (localStorage) unter dem Namen „ab-theme“ abgelegt, wenn Sie die Themenschaltfläche in der Kopfzeile benutzen. Sie bleibt auf Ihrem Gerät, enthält keine personenbezogenen Daten und wird nie an uns übertragen. Es wird kein Cookie-Banner angezeigt, weil die Website selbst keine Cookies setzt.</p>
 <h2>Hosting</h2>
 <p>Die Website wird von GitHub, Inc. (GitHub Pages) in den Vereinigten Staaten gehostet. Beim Aufruf der Seiten kann der Host technische Daten wie IP-Adressen und Serverprotokolle nach seinen eigenen Bedingungen und seiner <a href="{GH_PRIVACY}">Datenschutzerklärung</a> verarbeiten.</p>
 <p>Wir betreiben auf dieser Website kein Nutzerkontosystem.</p>
@@ -250,7 +250,7 @@ def privacy_body(lang: str) -> str:
 <p>Contacto de privacidad: <a href="mailto:{PRIVACY_MAIL}">{PRIVACY_MAIL}</a></p>
 <p>Representante en la Unión Europea conforme al artículo 27 del RGPD, si se requiere: {t}</p>
 <h2>Este sitio no usa cookies ni rastreadores</h2>
-<p>Este sitio no instala cookies, no usa almacenamiento local (localStorage) y no carga analítica, publicidad, complementos sociales, mapas ni servicios de fuentes o scripts de terceros. Las fuentes están alojadas en este sitio. No se muestra un banner de cookies porque el propio sitio no deposita cookies.</p>
+<p>Este sitio no instala cookies y no carga analítica, publicidad, complementos sociales, mapas ni servicios de fuentes o scripts de terceros. Las fuentes están alojadas en este sitio. Lo único que se guarda en su navegador es su elección de visualización clara u oscura, en el almacenamiento local (localStorage) con el nombre «ab-theme», cuando usa el botón de tema de la cabecera. Permanece en su dispositivo, no contiene datos personales y nunca se nos envía. No se muestra un banner de cookies porque el propio sitio no deposita cookies.</p>
 <h2>Alojamiento</h2>
 <p>El sitio está alojado por GitHub, Inc. (GitHub Pages) en Estados Unidos. Al visitar las páginas, el anfitrión puede tratar datos técnicos como direcciones IP y registros del servidor, de acuerdo con sus propias condiciones y su <a href="{GH_PRIVACY}">declaración de privacidad</a>.</p>
 <p>No operamos un sistema de cuentas de usuario en este sitio.</p>
