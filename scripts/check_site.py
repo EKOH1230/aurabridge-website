@@ -18,6 +18,11 @@ FORBIDDEN = re.compile(
             "szbeti" + "co",
             "Foun" + "der",
             "foun" + "der",
+            # personal names must not appear on the public site
+            "Ik" + "kei",
+            "一" + "慧",
+            "大" + "桥",
+            "大" + "橋",
         ]
     ),
     re.I,
@@ -29,12 +34,19 @@ ALLOWED_EXTERNAL = (
     "https://pages.github.com",
     "https://docs.github.com/",
     "https://www.cnil.fr",
+    "https://support.github.com",
+    "https://www.edpb.europa.eu/",
+    "https://ico.org.uk",
     "mailto:",
     "tel:",
     "#",
 )
 # Storage / tracking APIs should not appear in first-party JS. The one exception is
 # localStorage for the visitor's own light/dark choice, key "ab-theme" (see check_theme).
+LEGAL_FILES = ("legal.html", "privacy.html", "cookies.html", "terms.html")
+# No page or script may show a "to be completed" placeholder. Pending company facts are omitted
+# from the pages and listed in the TODO comment at the top of scripts/legal.py.
+PLACEHOLDER = re.compile(r"待补|待補|todo-gap|\bTODO\b|\bTBD\b|\[à compléter\]|\[to be completed\]", re.I)
 STORAGE = re.compile(r"sessionStorage|document\.cookie|googleapis|gstatic|gtag|analytics|hotjar|facebook\.net|unpkg|jsdelivr|fonts\.google", re.I)
 
 
@@ -165,14 +177,19 @@ def main() -> int:
             if not target.exists():
                 errors.append(f"{rel}: missing target {link}")
 
-        # required legal links in footer
-        if "legal.html" not in text or "privacy.html" not in text:
-            if page.name not in {"legal.html", "privacy.html"}:
-                # legal pages link to themselves via nav? footer should still have both
-                if "legal.html" not in text:
-                    errors.append(f"{rel}: missing legal.html link")
-                if "privacy.html" not in text:
-                    errors.append(f"{rel}: missing privacy.html link")
+        # every page links to all four legal pages
+        for name in LEGAL_FILES:
+            if f'{name}"' not in text:
+                errors.append(f"{rel}: missing {name} link")
+        # quote form: privacy notice with a link, no consent checkbox, no pre-ticked box
+        if "data-quote-form" in text:
+            notice = re.search(r'<p class="quote-privacy">(.*?)</p>', text, re.S)
+            if not notice or 'privacy.html"' not in notice.group(1):
+                errors.append(f"{rel}: quote form privacy notice missing or without privacy link")
+            if re.search(r'<input[^>]*type="checkbox"', text):
+                errors.append(f"{rel}: quote form must not use a consent checkbox")
+        if re.search(r"\bchecked\b", " ".join(re.findall(r"<input[^>]*>", text))):
+            errors.append(f"{rel}: pre-ticked input")
 
     for path in [ROOT / "assets" / "site.js", ROOT / "assets" / "site.css"]:
         text = path.read_text(encoding="utf-8")
@@ -183,10 +200,30 @@ def main() -> int:
 
     errors.extend(check_theme(pages))
 
+    for path in list(pages) + [ROOT / "assets" / "site.js", ROOT / "assets" / "site.css"]:
+        text = path.read_text(encoding="utf-8")
+        if path.suffix == ".html":
+            text = re.sub(r"<script\b.*?</script>", "", text, flags=re.S)
+        if path.suffix == ".css":
+            # styling hooks only (no visible text): the unused .todo-gap highlight and its --todo-* colour variables
+            text = re.sub(r"todo-gap|--todo-(?:bg|ink)", "", text)
+        m = PLACEHOLDER.search(text)
+        if m:
+            errors.append(f"{path.relative_to(ROOT)}: placeholder text '{m.group(0)}'")
+    for lang_dir in ("", "zh/", "fr/", "de/", "es/"):
+        legal = (ROOT / f"{lang_dir}legal.html").read_text(encoding="utf-8")
+        if ("HONG KONG, CHINA" not in legal) and ("中国香港荃湾沙咀道1号环球广场6楼617A室" not in legal):
+            errors.append(f"{lang_dir}legal.html: registered office missing")
+
     # required pages
-    for name in ("legal.html", "privacy.html", "zh/legal.html", "fr/privacy.html", "de/legal.html", "es/privacy.html"):
-        if not (ROOT / name).exists():
-            errors.append(f"missing {name}")
+    for folder in ("", "zh/", "fr/", "de/", "es/"):
+        for name in LEGAL_FILES:
+            if not (ROOT / f"{folder}{name}").exists():
+                errors.append(f"missing {folder}{name}")
+    # the mailto must go only to the published contact address
+    js = (ROOT / "assets" / "site.js").read_text(encoding="utf-8")
+    if "cc=" in js or "bcc=" in js:
+        errors.append("assets/site.js: quote mailto must not copy other addresses")
 
     if errors:
         print("\n".join(errors))

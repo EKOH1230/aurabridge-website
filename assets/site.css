@@ -681,6 +681,11 @@ p { color: var(--muted); line-height: 1.8; }
 .legal-prose p { margin: 0 0 1rem; }
 .legal-prose ul, .legal-prose ol { margin: 0 0 1rem; padding-left: 1.3rem; }
 .legal-prose a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.legal-table-wrap { margin: 0 0 1.4rem; overflow-x: auto; }
+.legal-table { width: 100%; min-width: 40rem; border-collapse: collapse; font-size: 15px; line-height: 1.55; }
+.legal-table th, .legal-table td { padding: .6rem .75rem; border: 1px solid var(--border-strong); color: var(--ink); text-align: left; vertical-align: top; }
+.legal-table th { background: var(--surface-hover); font-weight: 700; }
+.legal-prose code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
 .todo-gap { background: var(--todo-bg); color: var(--todo-ink); padding: 0 .28em; font-weight: 700; }
 .quote-privacy { margin: 8px 0 0; max-width: 36em; color: var(--muted); font-size: 13px; line-height: 1.55; }
 .quote-privacy a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
