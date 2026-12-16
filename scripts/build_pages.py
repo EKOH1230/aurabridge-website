@@ -8,6 +8,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://ekoh1230.github.io/aurabridge-website"
+# Canonical/OG/hreflang/sitemap base URL. When the site moves to aurabridge.co, change only this line
+# (and add the CNAME file), then rerun this script.
+SITE_PATH = "/" + SITE.split("/", 3)[3] if SITE.count("/") > 2 else ""  # "/aurabridge-website" on github.io, "" on a root domain
+OG_IMAGE = "assets/products/kh-2406/kh-2406-4-hero-desktop.jpg"
+OG_LOCALE = {"en": "en_GB", "zh": "zh_CN", "fr": "fr_FR", "de": "de_DE", "es": "es_ES"}
 LANGS = ("en", "zh", "fr", "de", "es")
 HREFLANG = {"en": "en", "zh": "zh-Hans", "fr": "fr", "de": "de", "es": "es"}
 HTML_LANG = {"en": "en", "zh": "zh-Hans", "fr": "fr", "de": "de", "es": "es"}
@@ -147,6 +152,33 @@ OB1600_CARD = "assets/product-images/ob-1600-card.jpg"
 
 
 
+import re
+
+IMG_RE = re.compile(r"<img\b[^>]*>")
+
+
+def webp_pictures(html: str) -> str:
+    """Offer a lossless WebP copy (pixel-identical) before each PNG, keeping the PNG as fallback."""
+    def swap(m: re.Match) -> str:
+        tag = m.group(0)
+        src = re.search(r'\ssrc="([^"]+\.png)"', tag)
+        if not src:
+            return tag
+        rel_png = src.group(1)
+        parts = [x for x in rel_png.split("/") if x not in ("..", ".")]
+        disk = ROOT.joinpath(*parts)
+        webp = disk.with_suffix(".webp")
+        if not disk.is_file() or not webp.is_file() or webp.stat().st_size >= disk.stat().st_size:
+            return tag
+        rel_webp = rel_png[:-4] + ".webp"
+        srcset = re.search(r'\ssrcset="([^"]+)"', tag)
+        sizes = re.search(r'\ssizes="([^"]+)"', tag)
+        wsrc = srcset.group(1).replace(".png", ".webp") if srcset else rel_webp
+        size_attr = f' sizes="{sizes.group(1)}"' if sizes else ""
+        return f'<picture class="webp-picture"><source type="image/webp" srcset="{wsrc}"{size_attr}>{tag}</picture>'
+    return IMG_RE.sub(swap, html)
+
+
 def asset_photo(lang: str, path: str, nested: bool) -> str:
     return asset(lang, display_photo(path), nested)
 
@@ -266,6 +298,32 @@ def hreflang_tags(filename: str) -> str:
         )
     parts.append(f'<link rel="alternate" hreflang="x-default" href="{page_url("en", filename)}">')
     return "".join(parts)
+
+
+def seo_tags(lang: str, filename: str, title: str, description: str) -> str:
+    """Canonical URL and Open Graph / Twitter card tags for one page."""
+    url = page_url(lang, filename)
+    image = f"{SITE}/{OG_IMAGE}"
+    tags = [
+        f'<link rel="canonical" href="{url}">',
+        '<meta property="og:type" content="website">',
+        '<meta property="og:site_name" content="AuraBridge">',
+        f'<meta property="og:locale" content="{OG_LOCALE[lang]}">',
+        f'<meta property="og:title" content="{esc(title)}">',
+        f'<meta property="og:description" content="{esc(description)}">',
+        f'<meta property="og:url" content="{url}">',
+        f'<meta property="og:image" content="{image}">',
+        '<meta property="og:image:width" content="2880">',
+        '<meta property="og:image:height" content="1620">',
+        '<meta property="og:image:alt" content="AuraBridge">',
+        '<meta name="twitter:card" content="summary_large_image">',
+    ]
+    for other in LANGS:
+        if other != lang:
+            tags.append(f'<meta property="og:locale:alternate" content="{OG_LOCALE[other]}">')
+    ico = f"{SITE}/favicon.ico"
+    tags.append(f'<link rel="icon" href="{ico}" sizes="48x48">')
+    return "\n  ".join(tags)
 
 
 def header(lang: str, filename: str, nested: bool = False) -> str:
@@ -414,6 +472,7 @@ def shell(lang: str, filename: str, title: str, description: str, body: str, nes
   <meta name="color-scheme" content="light dark">
   <script>{THEME_INIT}</script>{hreflang_tags(filename)}
   <title>{esc(title)}</title>
+  {seo_tags(lang, filename, title, description)}
   <link rel="icon" type="image/svg+xml" href="{fav}">
   <link rel="stylesheet" href="{css}">
   {prod_css}
@@ -433,7 +492,7 @@ def shell(lang: str, filename: str, title: str, description: str, body: str, nes
 def write(lang: str, filename: str, html: str, nested: bool = False) -> None:
     dest = ROOT / root_path(lang, filename)
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(html, encoding="utf-8")
+    dest.write_text(webp_pictures(html), encoding="utf-8")
 
 
 def work_list(items) -> str:
@@ -665,11 +724,12 @@ def gallery_block(lang: str, files, alt_list, model: str) -> str:
     src = asset_photo(lang, main[0], True)
     w, h = main[1], main[2]
     thumbs_html = thumbs(lang, files, alt_list, True, model, "72px")
+    nav_hidden = " hidden" if len(files) < 2 else ""
     return f'''        <div class="detail-gallery" data-gallery>
           <div class="detail-gallery__stage" tabindex="-1">
             <img class="detail-gallery__main" src="{src}" srcset="{src} {w}w" sizes="(min-width: 1000px) 42vw, min(92vw, 520px)" alt="{esc(alt_list[0])}" width="{w}" height="{h}" data-gallery-main>
-            <button class="detail-gallery__nav detail-gallery__nav--prev" type="button" data-gallery-prev aria-label="{esc(c["prev_photo"])}" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-            <button class="detail-gallery__nav detail-gallery__nav--next" type="button" data-gallery-next aria-label="{esc(c["next_photo"])}" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+            <button class="detail-gallery__nav detail-gallery__nav--prev" type="button" data-gallery-prev aria-label="{esc(c["prev_photo"])}"{nav_hidden}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button class="detail-gallery__nav detail-gallery__nav--next" type="button" data-gallery-next aria-label="{esc(c["next_photo"])}"{nav_hidden}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
           </div>
           <div class="detail-gallery__thumbs" role="group" aria-label="{esc(c["photos_of"].format(model=model))}">{thumbs_html}</div>
         </div>'''
@@ -755,6 +815,67 @@ def build_legalish(lang: str, kind: str) -> None:
     write(lang, filename, shell(lang, filename, f"{label} — AuraBridge", DESC[lang][kind], body))
 
 
+NOT_FOUND = {
+    "en": {"title": "Page not found", "text": "This page does not exist or has moved.", "home": "Go to the homepage", "products": "See the products"},
+    "zh": {"title": "找不到页面", "text": "该页面不存在或已移动。", "home": "返回首页", "products": "查看产品"},
+    "fr": {"title": "Page introuvable", "text": "Cette page n’existe pas ou a été déplacée.", "home": "Aller à l’accueil", "products": "Voir les produits"},
+    "de": {"title": "Seite nicht gefunden", "text": "Diese Seite existiert nicht oder wurde verschoben.", "home": "Zur Startseite", "products": "Produkte ansehen"},
+    "es": {"title": "Página no encontrada", "text": "Esta página no existe o se ha movido.", "home": "Ir al inicio", "products": "Ver los productos"},
+}
+LANG_NAMES = {"en": "English", "zh": "中文", "fr": "Français", "de": "Deutsch", "es": "Español"}
+
+
+def all_pages() -> list[str]:
+    names = ["index.html", "products.html", "about.html", "partnerships.html", "contact.html"]
+    names += [FILES[k] for k in KINDS]
+    names += [f"products/{m.lower()}.html" for m in ("KH-2406", "KH-2307", "OB-1600")]
+    names += [f"products/{m['model'].lower()}.html" for m in RANGE_MODELS]
+    return names
+
+
+def build_sitemap() -> None:
+    rows = ['<?xml version="1.0" encoding="UTF-8"?>',
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for filename in all_pages():
+        for lang in LANGS:
+            rows.append("  <url>")
+            rows.append(f"    <loc>{page_url(lang, filename)}</loc>")
+            for other in LANGS:
+                rows.append(f'    <xhtml:link rel="alternate" hreflang="{HREFLANG[other]}" href="{page_url(other, filename)}"/>')
+            rows.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{page_url("en", filename)}"/>')
+            rows.append("  </url>")
+    rows.append("</urlset>")
+    (ROOT / "sitemap.xml").write_text("\n".join(rows) + "\n", encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+
+
+def build_404() -> None:
+    # GitHub Pages serves /404.html for any missing URL, so every link here is absolute.
+    blocks = []
+    for lang in LANGS:
+        t = NOT_FOUND[lang]
+        home = page_url(lang, "index.html")
+        products = page_url(lang, "products.html")
+        blocks.append(
+            f'      <div class="not-found__lang" lang="{HTML_LANG[lang]}"><h2>{esc(t["title"])} <span class="not-found__name">· {esc(LANG_NAMES[lang])}</span></h2>'
+            f'<p>{esc(t["text"])}</p><p class="not-found__links"><a class="button primary" href="{home}">{esc(t["home"])}</a> '
+            f'<a class="text-link" href="{products}">{esc(t["products"])} <span aria-hidden="true">→</span></a></p></div>'
+        )
+    en = NOT_FOUND["en"]
+    body = '    <section class="page-hero"><div class="container"><h1>404 — ' + esc(en["title"]) + '</h1><p>' + esc(en["text"]) + '</p></div></section>\n'
+    body += '    <section class="section"><div class="container not-found">\n' + "\n".join(blocks) + '\n    </div></section>'
+    html = shell("en", "index.html", f'{en["title"]} — AuraBridge', en["text"], body)
+    base = SITE + "/"
+    html = re.sub(r'(href|src)="(?!https?:|mailto:|tel:|#)([^"]+)"', lambda m: f'{m.group(1)}="{base}{m.group(2)}"', html)
+    html = re.sub(r'srcset="(?!https?:)([^"]+)"', lambda m: 'srcset="' + ", ".join(base + part.strip() for part in m.group(1).split(",")) + '"', html)
+    # a missing page has no canonical or language alternates of its own
+    html = re.sub(r'\n  <link rel="canonical"[^>]*>', '\n  <meta name="robots" content="noindex">', html)
+    html = re.sub(r'\n  <link rel="alternate" hreflang=[^>]*>', '', html)
+    html = re.sub(r'\n  <meta property="og:[^>]*>', '', html)
+    html = html.replace('\n  <meta name="twitter:card" content="summary_large_image">', '')
+    (ROOT / "404.html").write_text(webp_pictures(html), encoding="utf-8")
+
+
 def main() -> None:
     for lang in LANGS:
         build_home(lang)
@@ -766,6 +887,9 @@ def main() -> None:
         for kind in KINDS:
             build_legalish(lang, kind)
         print("built", lang)
+    build_sitemap()
+    build_404()
+    print("built sitemap.xml, robots.txt, 404.html")
 
 
 if __name__ == "__main__":
