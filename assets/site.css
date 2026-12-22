@@ -123,6 +123,7 @@
   --field: #f3f7f9;
   --input-bg: #fbfefe;
   --error-bg: #fff8f8;
+  --error-text: #be4b53;  /* error message text, WCAG AA on white; was --red #c66168 */
   --on-ink: #ffffff;
   --selection: #c5e5f3;
   --header-bg: rgba(255,255,255,.96);
@@ -141,13 +142,13 @@
   --status-border: #cbdfe8;
   --rule: #bed4df;
   --c-number: #90b5c9;
-  --c-breadcrumb: #678293;
+  --c-breadcrumb: #586e7d;  /* was #678293; darkened for WCAG AA in light mode */
   --c-note: #476073;
-  --c-optional: #7b8d9c;
-  --c-quote-note: #6a7d8c;
+  --c-optional: #5b6b79;  /* was #7b8d9c; WCAG AA */
+  --c-quote-note: #5b6b78;  /* was #6a7d8c; WCAG AA */
   --c-summary: #5e7485;
-  --c-catnum: #93adbc;
-  --c-model: #4c7790;
+  --c-catnum: #4d6b7c;  /* was #93adbc; WCAG AA */
+  --c-model: #466d84;  /* was #4c7790; WCAG AA */
   --btn-bg: #155b86;
   --btn-hover-bg: #123f61;
   --btn-hover-text: #ffffff;
@@ -198,6 +199,7 @@
     --field: #b9d6e6;
     --input-bg: #0c1f31;
     --error-bg: #2d1b26;
+    --error-text: #ff9ea6;
     --on-ink: #0b1a29;
     --selection: #2f6286;
     --header-bg: rgba(11,26,41,.96);
@@ -267,6 +269,7 @@
   --field: #b9d6e6;
   --input-bg: #0c1f31;
   --error-bg: #2d1b26;
+  --error-text: #ff9ea6;
   --on-ink: #0b1a29;
   --selection: #2f6286;
   --header-bg: rgba(11,26,41,.96);
@@ -529,7 +532,7 @@ p { color: var(--muted); line-height: 1.8; }
 .quote-form select { appearance: none; padding-right: 42px; background-image: var(--select-chevron); background-repeat: no-repeat; background-position: right 14px center; }
 .quote-form input:focus-visible, .quote-form select:focus-visible, .quote-form textarea:focus-visible { border-color: var(--blue); outline: 3px solid var(--blue); outline-offset: 2px; }
 .quote-form [aria-invalid='true'] { border-color: var(--red); background: var(--error-bg); }
-.quote-error { margin: 6px 0 0; color: var(--red); font-size: 13px; line-height: 1.4; }
+.quote-error { margin: 6px 0 0; color: var(--error-text, #be4b53); font-size: 13px; line-height: 1.4; }
 .quote-error:empty { display: none; }
 .quote-actions { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 4px; }
 .quote-form .button { border-radius: 3px; min-width: 148px; }
@@ -701,3 +704,12 @@ p { color: var(--muted); line-height: 1.8; }
 :root[data-theme="dark"] .quote-form input:-webkit-autofill,
 :root[data-theme="dark"] .quote-form textarea:-webkit-autofill,
 :root[data-theme="dark"] .quote-form select:-webkit-autofill { -webkit-text-fill-color: var(--ink); box-shadow: 0 0 0 1000px var(--input-bg) inset; caret-color: var(--ink); }
+
+/* Lossless WebP copies are offered through <picture>; the wrapper must not change layout. */
+picture.webp-picture { display: contents; }
+
+/* 404 page */
+.not-found { display: grid; gap: 28px; }
+.not-found__lang h2 { margin: 0 0 6px; font-size: 22px; }
+.not-found__name { color: var(--c-breadcrumb); font-size: 15px; font-weight: 600; }
+.not-found__links { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 10px; }

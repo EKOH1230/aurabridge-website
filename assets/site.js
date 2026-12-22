@@ -174,6 +174,13 @@ document.querySelectorAll('[data-gallery]').forEach((gallery) => {
     main.alt = button.dataset.alt || '';
     if (button.dataset.srcset) main.srcset = button.dataset.srcset;
     else main.removeAttribute('srcset');
+    const picture = main.parentElement;
+    const webp = picture && picture.tagName === 'PICTURE' ? picture.querySelector('source[type="image/webp"]') : null;
+    if (webp) {
+      const toWebp = (value) => value.replace(/\.png(?=(\s|$))/g, '.webp');
+      if (/\.png$/.test(button.dataset.src)) webp.setAttribute('srcset', toWebp(button.dataset.srcset || button.dataset.src));
+      else webp.removeAttribute('srcset');
+    }
     if (button.dataset.width) main.setAttribute('width', button.dataset.width);
     if (button.dataset.height) main.setAttribute('height', button.dataset.height);
     thumbs.forEach((item) => item.setAttribute('aria-pressed', 'false'));
