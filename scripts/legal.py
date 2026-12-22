@@ -5,10 +5,6 @@ The privacy and cookie wording describes what the site was found to do on 8 Dece
 no cookies, no sessionStorage, no third-party requests, one localStorage key ("ab-theme"),
 and a quote form that only prepares an email in the visitor's own mail application.
 """
-# TODO (company to decide, 2026-12-08 "这些都先待定"): Hong Kong Companies Registry number, share capital, EU VAT number,
-# director of publication (FR LCEN art. 6; DE § 18 MStV responsible person), rights of use for product photos,
-# data protection officer, EU/UK Article 27 representative, Article 46 safeguards for transfers to Hong Kong/mainland China,
-# governing law and jurisdiction. These are omitted from the pages until known; do not invent them and do not add placeholders.
 
 COMPANY = "Hong Kong Bright Bridge Group Co., Limited"
 # Registered office of the company since 2026-10-20.
