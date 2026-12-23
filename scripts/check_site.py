@@ -30,6 +30,7 @@ FORBIDDEN = re.compile(
 ALLOWED_EXTERNAL = (
     "https://ekoh1230.github.io/",
     "https://aurabridge.co",
+    "https://www.netlify.com",
     "https://www.brightbridgegroup.com",
     "https://github.com",
     "https://pages.github.com",
