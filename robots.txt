@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ekoh1230.github.io/aurabridge-website/sitemap.xml
+Sitemap: https://aurabridge.co/sitemap.xml
