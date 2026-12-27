@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://ekoh1230.github.io/aurabridge-website"
+SITE = "https://aurabridge.co"
 # Canonical/OG/hreflang/sitemap base URL. When the site moves to aurabridge.co, change only this line
 # (and add the CNAME file), then rerun this script.
 SITE_PATH = "/" + SITE.split("/", 3)[3] if SITE.count("/") > 2 else ""  # "/aurabridge-website" on github.io, "" on a root domain

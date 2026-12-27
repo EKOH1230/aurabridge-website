@@ -5,10 +5,6 @@ The privacy and cookie wording describes what the site was found to do on 8 Dece
 no cookies, no sessionStorage, no third-party requests, one localStorage key ("ab-theme"),
 and a quote form that only prepares an email in the visitor's own mail application.
 """
-# TODO (company to decide, 2026-12-08 "这些都先待定"): Hong Kong Companies Registry number, share capital, EU VAT number,
-# director of publication (FR LCEN art. 6; DE § 18 MStV responsible person), rights of use for product photos,
-# data protection officer, EU/UK Article 27 representative, Article 46 safeguards for transfers to Hong Kong/mainland China,
-# governing law and jurisdiction. These are omitted from the pages until known; do not invent them and do not add placeholders.
 
 COMPANY = "Hong Kong Bright Bridge Group Co., Limited"
 # Registered office of the company since 2026-10-20.
@@ -17,10 +13,10 @@ HOLDING_ZH = "中国香港荃湾沙咀道1号环球广场6楼617A室"
 MAIL = "ohashi@brightbridgegroup.com"
 PHONE = '<a href="tel:+8676989399795">+86 769 8939 9795</a>'
 DOMAIN = "aurabridge.co"
-GH_ADDR = "GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, United States"
-GH_SUPPORT = "https://support.github.com"
-GH_PRIVACY = "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
-GH_PAGES_DOC = "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages"
+NL_ADDR = "Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, United States"
+NL_SUPPORT = "https://www.netlify.com/support/"
+NL_PRIVACY = "https://www.netlify.com/privacy/"
+NL_PRIVACY_MAIL = "privacy@netlify.com"
 CNIL = "https://www.cnil.fr"
 EDPB = "https://www.edpb.europa.eu/about-edpb/about-edpb/members_en"
 ICO = "https://ico.org.uk"
@@ -113,8 +109,8 @@ def legal_body(lang: str) -> str:
 <li>Téléphone : {PHONE}</li>
 </ul>
 <h2>2. Hébergeur</h2>
-<p>Le Site est hébergé par le service GitHub Pages de {GH_ADDR.replace("United States", "États-Unis")}.</p>
-<p>Contact : formulaire d’assistance {a(GH_SUPPORT)}. GitHub indique ne pas proposer d’assistance téléphonique. Site : {a("https://pages.github.com")}.</p>
+<p>Le Site est hébergé par {NL_ADDR.replace("United States", "États-Unis")}.</p>
+<p>Contact : page d’assistance {a(NL_SUPPORT)} ; questions relatives aux données personnelles : {NL_PRIVACY_MAIL}. Site : {a("https://www.netlify.com")}.</p>
 <h2>3. Propriété intellectuelle</h2>
 <p>La structure du Site, ses textes, le nom et le logo AuraBridge, ainsi que les photographies et autres éléments qui y figurent sont protégés par le droit de la propriété intellectuelle. Toute reproduction, représentation, adaptation ou diffusion, totale ou partielle, sans l’autorisation écrite préalable de {COMPANY} est interdite, sous réserve des exceptions prévues par la loi, notamment à l’article L. 122-5 du Code de la propriété intellectuelle.</p>
 <h2>4. Crédits : images et polices</h2>
@@ -140,8 +136,8 @@ def legal_body(lang: str) -> str:
 <li>Telephone: {PHONE}</li>
 </ul>
 <h2>2. Host</h2>
-<p>The Site is hosted on the GitHub Pages service of {GH_ADDR}.</p>
-<p>Contact: support form at {a(GH_SUPPORT)}. GitHub states that it does not offer telephone support. Website: {a("https://pages.github.com")}.</p>
+<p>The Site is hosted by {NL_ADDR}.</p>
+<p>Contact: support page at {a(NL_SUPPORT)}; privacy questions: {NL_PRIVACY_MAIL}. Website: {a("https://www.netlify.com")}.</p>
 <h2>3. Intellectual property</h2>
 <p>The structure of the Site, its texts, the AuraBridge name and logo, and the photographs and other material on it are protected by intellectual property law. Any reproduction, display, adaptation or distribution, in whole or in part, without the prior written permission of {COMPANY} is prohibited, except where the law allows it.</p>
 <h2>4. Credits: images and fonts</h2>
@@ -167,8 +163,8 @@ def legal_body(lang: str) -> str:
 <li>Telefon: {PHONE}</li>
 </ul>
 <h2>2. Hosting</h2>
-<p>Die Website wird über den Dienst GitHub Pages von {GH_ADDR.replace("United States", "USA")} bereitgestellt.</p>
-<p>Kontakt: Supportformular unter {a(GH_SUPPORT)}. Nach eigenen Angaben bietet GitHub keinen telefonischen Support an. Website: {a("https://pages.github.com")}.</p>
+<p>Die Website wird gehostet von {NL_ADDR.replace("United States", "USA")}.</p>
+<p>Kontakt: Supportseite unter {a(NL_SUPPORT)}; Datenschutzfragen: {NL_PRIVACY_MAIL}. Website: {a("https://www.netlify.com")}.</p>
 <h2>3. Geistiges Eigentum</h2>
 <p>Aufbau, Texte, Name und Logo AuraBridge sowie Fotos und sonstige Inhalte der Website sind urheber- bzw. kennzeichenrechtlich geschützt. Jede vollständige oder teilweise Vervielfältigung, Bearbeitung, Verbreitung oder öffentliche Wiedergabe ohne vorherige schriftliche Zustimmung von {COMPANY} ist untersagt, soweit das Gesetz sie nicht ausdrücklich erlaubt.</p>
 <h2>4. Bild- und Schriftnachweise</h2>
@@ -194,8 +190,8 @@ def legal_body(lang: str) -> str:
 <li>Teléfono: {PHONE}</li>
 </ul>
 <h2>2. Alojamiento</h2>
-<p>El Sitio está alojado en el servicio GitHub Pages de {GH_ADDR.replace("United States", "Estados Unidos")}.</p>
-<p>Contacto: formulario de soporte en {a(GH_SUPPORT)}. GitHub indica que no ofrece asistencia telefónica. Sitio web: {a("https://pages.github.com")}.</p>
+<p>El Sitio está alojado por {NL_ADDR.replace("United States", "Estados Unidos")}.</p>
+<p>Contacto: página de soporte en {a(NL_SUPPORT)}; consultas sobre privacidad: {NL_PRIVACY_MAIL}. Sitio web: {a("https://www.netlify.com")}.</p>
 <h2>3. Propiedad intelectual</h2>
 <p>La estructura del Sitio, sus textos, el nombre y el logotipo AuraBridge, así como las fotografías y demás elementos que contiene, están protegidos por la normativa de propiedad intelectual e industrial. Queda prohibida su reproducción, distribución, comunicación pública o transformación, total o parcial, sin la autorización previa y por escrito de {COMPANY}, salvo en los casos permitidos por la ley.</p>
 <h2>4. Créditos: imágenes y tipografías</h2>
@@ -221,8 +217,8 @@ def legal_body(lang: str) -> str:
 <li>电话：{PHONE}</li>
 </ul>
 <h2>2. 托管方</h2>
-<p>本站托管于 GitHub Pages 服务，运营方为 {GH_ADDR}。</p>
-<p>联系方式：支持表单 {a(GH_SUPPORT)}。GitHub 表示不提供电话支持。网站：{a("https://pages.github.com")}。</p>
+<p>本站由 {NL_ADDR} 托管。</p>
+<p>联系方式：支持页面 {a(NL_SUPPORT)}；隐私相关问题：{NL_PRIVACY_MAIL}。网站：{a("https://www.netlify.com")}。</p>
 <h2>3. 知识产权</h2>
 <p>本站的结构、文字、AuraBridge 名称和标识，以及站内照片和其他内容均受知识产权法保护。除法律允许的情形外，未经 {COMPANY} 事先书面许可，不得全部或部分复制、展示、改编或传播。</p>
 <h2>4. 图片和字体来源</h2>
@@ -256,11 +252,11 @@ def privacy_body(lang: str) -> str:
 </ul>
 <h2>2. Données traitées, finalités et bases légales</h2>
 <h3>2.1 Consultation du Site</h3>
-<p>Lorsque vous consultez le Site, votre navigateur transmet à l’hébergeur GitHub des données techniques de connexion : adresse IP, date et heure, page demandée, page de provenance, type de navigateur et de système. Selon la documentation de GitHub Pages ({a(GH_PAGES_DOC, "docs.github.com")}), l’adresse IP des visiteurs est enregistrée et conservée à des fins de sécurité, que le visiteur soit connecté à GitHub ou non. Nous n’avons pas accès à ces journaux et ne recevons aucune statistique de visite.</p>
+<p>Lorsque vous consultez le Site, votre navigateur transmet à l’hébergeur Netlify des données techniques de connexion : adresse IP, date et heure, page demandée, page de provenance, type de navigateur et de système. Ces données peuvent être enregistrées par l’hébergeur et sont traitées selon sa {a(NL_PRIVACY, "déclaration de confidentialité")}. Nous n’avons pas accès à ces journaux et ne recevons aucune statistique de visite.</p>
 <ul>
 <li>Finalité : mettre le Site à disposition et en assurer la sécurité.</li>
 <li>Base légale : intérêt légitime (article 6, paragraphe 1, point f, du RGPD) à diffuser un site fiable et sécurisé.</li>
-<li>Durée de conservation : fixée par GitHub dans sa {a(GH_PRIVACY, "déclaration de confidentialité")}.</li>
+<li>Durée de conservation : fixée par Netlify dans sa {a(NL_PRIVACY, "déclaration de confidentialité")}.</li>
 </ul>
 <h3>2.2 Demandes de devis et prises de contact</h3>
 <p>Le formulaire « Demander un devis » n’envoie rien à un serveur et n’enregistre rien sur le Site. Une fois les champs obligatoires remplis, il ouvre votre logiciel de messagerie avec un e-mail prérempli adressé à {M}. L’e-mail n’est envoyé que si vous l’envoyez vous-même. Il en va de même si vous nous écrivez directement.</p>
@@ -277,20 +273,20 @@ def privacy_body(lang: str) -> str:
 <ul>
 <li>Demande restée sans suite : 3 ans à compter de notre dernier contact émanant de vous, puis suppression.</li>
 <li>Demande ayant abouti à une relation commerciale : pendant la durée de la relation, puis archivage pendant les durées imposées par la loi (obligations comptables, fiscales et de preuve), puis suppression.</li>
-<li>Journaux de l’hébergeur : selon la politique de GitHub (voir point 2.1).</li>
+<li>Journaux de l’hébergeur : selon la politique de Netlify (voir point 2.1).</li>
 </ul>
 <h2>4. Destinataires</h2>
 <ul>
 <li>Les personnes habilitées de {COMPANY} chargées de traiter votre demande et de la relation commerciale.</li>
 <li>Le prestataire de messagerie professionnelle de la société, le service de messagerie d’entreprise de NetEase, en République populaire de Chine, qui héberge la boîte de réception.</li>
-<li>GitHub, Inc., hébergeur du Site, pour les données de connexion décrites au point 2.1.</li>
+<li>Netlify, Inc., hébergeur du Site, pour les données de connexion décrites au point 2.1.</li>
 <li>Les autorités administratives ou judiciaires, lorsque la loi l’exige.</li>
 </ul>
 <h2>5. Transferts hors de l’Espace économique européen</h2>
 <ul>
 <li>Hong Kong : la société étant établie à Hong Kong, votre e-mail est reçu et traité hors de l’EEE. Hong Kong ne fait pas l’objet d’une décision d’adéquation de la Commission européenne.</li>
 <li>République populaire de Chine : la messagerie de la société y est hébergée. La Chine ne fait pas l’objet d’une décision d’adéquation.</li>
-<li>États-Unis : GitHub indique adhérer au cadre de protection des données UE–États-Unis (Data Privacy Framework), qui fait l’objet d’une décision d’adéquation de la Commission européenne du 10 juillet 2023, et recourir aux clauses contractuelles types adoptées par la décision d’exécution (UE) 2021/914.</li>
+<li>États-Unis : Netlify indique adhérer au cadre de protection des données UE–États-Unis (Data Privacy Framework), qui fait l’objet d’une décision d’adéquation de la Commission européenne du 10 juillet 2023, et recourir aux clauses contractuelles types adoptées par la décision d’exécution (UE) 2021/914.</li>
 </ul>
 <p>Vous pouvez nous demander des informations sur ces transferts en écrivant à {M}.</p>
 <h2>6. Vos droits</h2>
@@ -326,11 +322,11 @@ def privacy_body(lang: str) -> str:
 </ul>
 <h2>2. Data we process, purposes and legal bases</h2>
 <h3>2.1 Visiting the Site</h3>
-<p>When you visit the Site, your browser sends technical connection data to the host, GitHub: IP address, date and time, the page requested, the referring page, and browser and system type. According to the GitHub Pages documentation ({a(GH_PAGES_DOC, "docs.github.com")}), visitors’ IP addresses are logged and stored for security purposes, whether or not the visitor is signed in to GitHub. We have no access to these logs and receive no visitor statistics.</p>
+<p>When you visit the Site, your browser sends technical connection data to the host, Netlify: IP address, date and time, the page requested, the referring page, and browser and system type. This data may be recorded by the host and is handled under its {a(NL_PRIVACY, "privacy statement")}. We have no access to these logs and receive no visitor statistics.</p>
 <ul>
 <li>Purpose: to make the Site available and keep it secure.</li>
 <li>Legal basis: legitimate interest (Article 6(1)(f) GDPR) in running a reliable and secure website.</li>
-<li>Retention: set by GitHub in its {a(GH_PRIVACY, "privacy statement")}.</li>
+<li>Retention: set by Netlify in its {a(NL_PRIVACY, "privacy statement")}.</li>
 </ul>
 <h3>2.2 Quote requests and enquiries</h3>
 <p>The “Request a quote” form sends nothing to a server and stores nothing on the Site. Once the required fields are complete, it opens your email application with a pre-filled message to {M}. The email is sent only if you send it yourself. The same applies if you write to us directly.</p>
@@ -347,20 +343,20 @@ def privacy_body(lang: str) -> str:
 <ul>
 <li>Requests that do not lead further: 3 years from our last contact initiated by you, then deleted.</li>
 <li>Requests that lead to a business relationship: for the duration of the relationship, then archived for the periods required by law (accounting, tax and evidence obligations), then deleted.</li>
-<li>Host logs: under GitHub’s policy (see section 2.1).</li>
+<li>Host logs: under Netlify’s policy (see section 2.1).</li>
 </ul>
 <h2>4. Recipients</h2>
 <ul>
 <li>Authorised staff of {COMPANY} who handle your request and the business relationship.</li>
 <li>The company’s business email provider, NetEase’s enterprise email service in the People’s Republic of China, which hosts the mailbox.</li>
-<li>GitHub, Inc., the Site’s host, for the connection data described in section 2.1.</li>
+<li>Netlify, Inc., the Site’s host, for the connection data described in section 2.1.</li>
 <li>Public or judicial authorities, where the law requires it.</li>
 </ul>
 <h2>5. Transfers outside the European Economic Area</h2>
 <ul>
 <li>Hong Kong: the company is established in Hong Kong, so your email is received and handled outside the EEA. Hong Kong is not covered by a European Commission adequacy decision.</li>
 <li>People’s Republic of China: the company’s mailbox is hosted there. China is not covered by an adequacy decision.</li>
-<li>United States: GitHub states that it adheres to the EU-U.S. Data Privacy Framework, covered by a European Commission adequacy decision of 10 July 2023, and uses the standard contractual clauses adopted by Commission Implementing Decision (EU) 2021/914.</li>
+<li>United States: Netlify states that it adheres to the EU-U.S. Data Privacy Framework, covered by a European Commission adequacy decision of 10 July 2023, and uses the standard contractual clauses adopted by Commission Implementing Decision (EU) 2021/914.</li>
 </ul>
 <p>You can ask us for information about these transfers by writing to {M}.</p>
 <h2>6. Your rights</h2>
@@ -396,11 +392,11 @@ def privacy_body(lang: str) -> str:
 </ul>
 <h2>2. Verarbeitete Daten, Zwecke und Rechtsgrundlagen</h2>
 <h3>2.1 Besuch der Website</h3>
-<p>Beim Aufruf der Website übermittelt Ihr Browser technische Verbindungsdaten an den Hoster GitHub: IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, verweisende Seite sowie Browser- und Systemtyp. Laut der Dokumentation von GitHub Pages ({a(GH_PAGES_DOC, "docs.github.com")}) wird die IP-Adresse der Besucher aus Sicherheitsgründen protokolliert und gespeichert, unabhängig davon, ob der Besucher bei GitHub angemeldet ist. Wir haben keinen Zugriff auf diese Protokolle und erhalten keine Besuchsstatistiken.</p>
+<p>Beim Aufruf der Website übermittelt Ihr Browser technische Verbindungsdaten an den Hoster Netlify: IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, verweisende Seite sowie Browser- und Systemtyp. Diese Daten können vom Hoster protokolliert werden und werden nach seiner {a(NL_PRIVACY, "Datenschutzerklärung")} verarbeitet. Wir haben keinen Zugriff auf diese Protokolle und erhalten keine Besuchsstatistiken.</p>
 <ul>
 <li>Zweck: Bereitstellung und Sicherheit der Website.</li>
 <li>Rechtsgrundlage: berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO) an einer zuverlässigen und sicheren Website.</li>
-<li>Speicherdauer: von GitHub in seiner {a(GH_PRIVACY, "Datenschutzerklärung")} festgelegt.</li>
+<li>Speicherdauer: von Netlify in seiner {a(NL_PRIVACY, "Datenschutzerklärung")} festgelegt.</li>
 </ul>
 <h3>2.2 Angebotsanfragen und Kontaktaufnahme</h3>
 <p>Das Formular „Angebot anfordern“ sendet nichts an einen Server und speichert nichts auf der Website. Sind die Pflichtfelder ausgefüllt, öffnet es Ihr E-Mail-Programm mit einer vorbereiteten Nachricht an {M}. Die E-Mail wird nur versendet, wenn Sie sie selbst absenden. Dasselbe gilt, wenn Sie uns direkt schreiben.</p>
@@ -417,20 +413,20 @@ def privacy_body(lang: str) -> str:
 <ul>
 <li>Anfragen ohne weiteren Verlauf: 3 Jahre ab dem letzten von Ihnen ausgehenden Kontakt, danach Löschung.</li>
 <li>Anfragen, aus denen eine Geschäftsbeziehung entsteht: für die Dauer der Beziehung, danach Archivierung für die gesetzlich vorgeschriebenen Fristen (handels-, steuer- und beweisrechtliche Pflichten), danach Löschung.</li>
-<li>Protokolle des Hosters: nach den Regeln von GitHub (siehe Abschnitt 2.1).</li>
+<li>Protokolle des Hosters: nach den Regeln von Netlify (siehe Abschnitt 2.1).</li>
 </ul>
 <h2>4. Empfänger</h2>
 <ul>
 <li>Befugte Mitarbeitende von {COMPANY}, die Ihre Anfrage und die Geschäftsbeziehung bearbeiten.</li>
 <li>Der geschäftliche E-Mail-Anbieter der Gesellschaft, der Unternehmens-E-Mail-Dienst von NetEase in der Volksrepublik China, der das Postfach hostet.</li>
-<li>GitHub, Inc., Hoster der Website, für die in Abschnitt 2.1 beschriebenen Verbindungsdaten.</li>
+<li>Netlify, Inc., Hoster der Website, für die in Abschnitt 2.1 beschriebenen Verbindungsdaten.</li>
 <li>Behörden und Gerichte, soweit gesetzlich vorgeschrieben.</li>
 </ul>
 <h2>5. Übermittlungen außerhalb des Europäischen Wirtschaftsraums</h2>
 <ul>
 <li>Hongkong: Da die Gesellschaft in Hongkong ansässig ist, wird Ihre E-Mail außerhalb des EWR empfangen und bearbeitet. Für Hongkong besteht kein Angemessenheitsbeschluss der Europäischen Kommission.</li>
 <li>Volksrepublik China: Dort wird das Postfach der Gesellschaft gehostet. Für China besteht kein Angemessenheitsbeschluss.</li>
-<li>USA: GitHub gibt an, am EU-US-Datenschutzrahmen (Data Privacy Framework) teilzunehmen, für den ein Angemessenheitsbeschluss der Europäischen Kommission vom 10. Juli 2023 besteht, und die mit Durchführungsbeschluss (EU) 2021/914 erlassenen Standardvertragsklauseln zu verwenden.</li>
+<li>USA: Netlify gibt an, am EU-US-Datenschutzrahmen (Data Privacy Framework) teilzunehmen, für den ein Angemessenheitsbeschluss der Europäischen Kommission vom 10. Juli 2023 besteht, und die mit Durchführungsbeschluss (EU) 2021/914 erlassenen Standardvertragsklauseln zu verwenden.</li>
 </ul>
 <p>Informationen zu diesen Übermittlungen erhalten Sie auf Anfrage an {M}.</p>
 <h2>6. Ihre Rechte</h2>
@@ -466,11 +462,11 @@ def privacy_body(lang: str) -> str:
 </ul>
 <h2>2. Datos tratados, finalidades y bases jurídicas</h2>
 <h3>2.1 Navegación por el Sitio</h3>
-<p>Cuando visita el Sitio, su navegador transmite al proveedor de alojamiento, GitHub, datos técnicos de conexión: dirección IP, fecha y hora, página solicitada, página de procedencia y tipo de navegador y de sistema. Según la documentación de GitHub Pages ({a(GH_PAGES_DOC, "docs.github.com")}), la dirección IP de los visitantes se registra y se conserva por motivos de seguridad, haya iniciado sesión en GitHub o no. No tenemos acceso a estos registros ni recibimos estadísticas de visitas.</p>
+<p>Cuando visita el Sitio, su navegador transmite al proveedor de alojamiento, Netlify, datos técnicos de conexión: dirección IP, fecha y hora, página solicitada, página de procedencia y tipo de navegador y de sistema. El proveedor puede registrar estos datos, que se tratan según su {a(NL_PRIVACY, "declaración de privacidad")}. No tenemos acceso a estos registros ni recibimos estadísticas de visitas.</p>
 <ul>
 <li>Finalidad: poner el Sitio a disposición y garantizar su seguridad.</li>
 <li>Base jurídica: interés legítimo (artículo 6.1.f del RGPD) en ofrecer un sitio fiable y seguro.</li>
-<li>Plazo de conservación: el que fija GitHub en su {a(GH_PRIVACY, "declaración de privacidad")}.</li>
+<li>Plazo de conservación: el que fija Netlify en su {a(NL_PRIVACY, "declaración de privacidad")}.</li>
 </ul>
 <h3>2.2 Solicitudes de presupuesto y contacto</h3>
 <p>El formulario «Solicitar un presupuesto» no envía nada a un servidor ni guarda nada en el Sitio. Una vez completados los campos obligatorios, abre su aplicación de correo con un mensaje predefinido dirigido a {M}. El correo solo se envía si usted lo envía. Lo mismo ocurre si nos escribe directamente.</p>
@@ -487,20 +483,20 @@ def privacy_body(lang: str) -> str:
 <ul>
 <li>Solicitudes que no prosperan: 3 años desde el último contacto iniciado por usted; después, supresión.</li>
 <li>Solicitudes que dan lugar a una relación comercial: mientras dure la relación y, después, bloqueadas durante los plazos exigidos por la ley (obligaciones contables, fiscales y de prueba); después, supresión.</li>
-<li>Registros del proveedor de alojamiento: según la política de GitHub (véase el apartado 2.1).</li>
+<li>Registros del proveedor de alojamiento: según la política de Netlify (véase el apartado 2.1).</li>
 </ul>
 <h2>4. Destinatarios</h2>
 <ul>
 <li>El personal autorizado de {COMPANY} que gestiona su solicitud y la relación comercial.</li>
 <li>El proveedor de correo profesional de la sociedad, el servicio de correo empresarial de NetEase en la República Popular China, que aloja el buzón.</li>
-<li>GitHub, Inc., proveedor de alojamiento del Sitio, para los datos de conexión descritos en el apartado 2.1.</li>
+<li>Netlify, Inc., proveedor de alojamiento del Sitio, para los datos de conexión descritos en el apartado 2.1.</li>
 <li>Las autoridades administrativas o judiciales, cuando lo exija la ley.</li>
 </ul>
 <h2>5. Transferencias fuera del Espacio Económico Europeo</h2>
 <ul>
 <li>Hong Kong: la sociedad está establecida en Hong Kong, por lo que su correo se recibe y se trata fuera del EEE. Hong Kong no cuenta con una decisión de adecuación de la Comisión Europea.</li>
 <li>República Popular China: allí se aloja el buzón de la sociedad. China no cuenta con una decisión de adecuación.</li>
-<li>Estados Unidos: GitHub indica que se adhiere al Marco de Privacidad de Datos UE-EE. UU. (Data Privacy Framework), objeto de una decisión de adecuación de la Comisión Europea de 10 de julio de 2023, y que utiliza las cláusulas contractuales tipo adoptadas por la Decisión de Ejecución (UE) 2021/914.</li>
+<li>Estados Unidos: Netlify indica que se adhiere al Marco de Privacidad de Datos UE-EE. UU. (Data Privacy Framework), objeto de una decisión de adecuación de la Comisión Europea de 10 de julio de 2023, y que utiliza las cláusulas contractuales tipo adoptadas por la Decisión de Ejecución (UE) 2021/914.</li>
 </ul>
 <p>Puede pedirnos información sobre estas transferencias escribiendo a {M}.</p>
 <h2>6. Sus derechos</h2>
@@ -536,11 +532,11 @@ def privacy_body(lang: str) -> str:
 </ul>
 <h2>2. 处理的数据、目的和法律依据</h2>
 <h3>2.1 浏览本站</h3>
-<p>您访问本站时，浏览器会向托管方 GitHub 发送技术连接数据：IP 地址、日期和时间、所请求的页面、来源页面，以及浏览器和系统类型。根据 GitHub Pages 文档（{a(GH_PAGES_DOC, "docs.github.com")}），无论访问者是否登录 GitHub，其 IP 地址都会出于安全目的被记录和保存。我们无法查看这些日志，也不接收任何访问统计。</p>
+<p>您访问本站时，浏览器会向托管方 Netlify 发送技术连接数据：IP 地址、日期和时间、所请求的页面、来源页面，以及浏览器和系统类型。托管方可能记录这些数据，并按其{a(NL_PRIVACY, "隐私声明")}处理。我们无法查看这些日志，也不接收任何访问统计。</p>
 <ul>
 <li>目的：提供本站并保障其安全。</li>
 <li>法律依据：正当利益（GDPR 第 6 条第 1 款 f 项），即提供可靠、安全的网站。</li>
-<li>保存期限：由 GitHub 在其{a(GH_PRIVACY, "隐私声明")}中规定。</li>
+<li>保存期限：由 Netlify 在其{a(NL_PRIVACY, "隐私声明")}中规定。</li>
 </ul>
 <h3>2.2 报价请求和联系</h3>
 <p>“索取报价”表单不会向任何服务器发送数据，也不在本站保存任何内容。填完必填项后，它会打开您的邮件应用，生成一封发往 {M} 的邮件草稿。只有您本人点击发送，邮件才会寄出。您直接给我们写信时也是如此。</p>
@@ -557,20 +553,20 @@ def privacy_body(lang: str) -> str:
 <ul>
 <li>未达成合作的请求：自您最后一次主动联系我们起保存 3 年，之后删除。</li>
 <li>达成商业合作的请求：在合作期间保存，之后按法律规定的期限（会计、税务和证据义务）归档，期满后删除。</li>
-<li>托管方日志：按 GitHub 的政策（见第 2.1 节）。</li>
+<li>托管方日志：按 Netlify 的政策（见第 2.1 节）。</li>
 </ul>
 <h2>4. 数据接收方</h2>
 <ul>
 <li>{COMPANY} 负责处理您的请求和商业关系的授权人员。</li>
 <li>公司的企业邮箱服务商：位于中华人民共和国的网易企业邮箱，邮箱托管于该服务。</li>
-<li>本站托管方 GitHub, Inc.，涉及第 2.1 节所述的连接数据。</li>
+<li>本站托管方 Netlify, Inc.，涉及第 2.1 节所述的连接数据。</li>
 <li>法律要求时的行政或司法机关。</li>
 </ul>
 <h2>5. 向欧洲经济区以外传输</h2>
 <ul>
 <li>香港：公司设立于香港，因此您的邮件在欧洲经济区以外接收和处理。欧盟委员会未就香港作出充分性认定。</li>
 <li>中华人民共和国：公司邮箱托管于中国内地。欧盟委员会未就中国作出充分性认定。</li>
-<li>美国：GitHub 表示其遵守欧盟—美国数据隐私框架（Data Privacy Framework，欧盟委员会已于 2023 年 7 月 10 日就该框架作出充分性认定），并使用欧盟委员会第 (EU) 2021/914 号实施决定通过的标准合同条款。</li>
+<li>美国：Netlify 表示其遵守欧盟—美国数据隐私框架（Data Privacy Framework，欧盟委员会已于 2023 年 7 月 10 日就该框架作出充分性认定），并使用欧盟委员会第 (EU) 2021/914 号实施决定通过的标准合同条款。</li>
 </ul>
 <p>如需了解这些传输的情况，请写信至 {M}。</p>
 <h2>6. 您的权利</h2>
@@ -647,7 +643,7 @@ def cookies_body(lang: str) -> str:
 <h2>1. En résumé</h2>
 <p>Le site {DOMAIN} ne dépose aucun cookie et n’utilise aucun traceur de mesure d’audience, de publicité ou de réseau social. Il utilise un seul élément de stockage dans votre navigateur, strictement nécessaire, pour mémoriser votre choix d’affichage clair ou sombre. Aucun bandeau de consentement n’est donc affiché.</p>
 <h2>2. Ce que nous avons vérifié</h2>
-<p>Le 8 décembre 2026, toutes les pages du Site ont été chargées et testées dans un navigateur : aucun cookie n’a été créé, le stockage de session (sessionStorage) n’est pas utilisé, et aucune requête n’est adressée à un domaine tiers. Les polices et les images sont servies par le Site lui-même. Les réponses de l’hébergeur GitHub Pages ne déposent pas de cookie.</p>
+<p>Le 8 décembre 2026, toutes les pages du Site ont été chargées et testées dans un navigateur : aucun cookie n’a été créé, le stockage de session (sessionStorage) n’est pas utilisé, et aucune requête n’est adressée à un domaine tiers. Les polices et les images sont servies par le Site lui-même. Le Site ne demande pas à l’hébergeur Netlify de déposer des cookies.</p>
 <h2>3. Liste des éléments stockés</h2>
 {tbl}
 <h2>4. Pourquoi aucun consentement n’est demandé</h2>
@@ -667,7 +663,7 @@ def cookies_body(lang: str) -> str:
 <h2>1. Summary</h2>
 <p>The website {DOMAIN} sets no cookies and uses no audience measurement, advertising or social media trackers. It uses a single, strictly necessary item of browser storage to remember whether you chose the light or dark display. No consent banner is therefore shown.</p>
 <h2>2. What we checked</h2>
-<p>On 8 December 2026, every page of the Site was loaded and tested in a browser: no cookie was created, session storage (sessionStorage) is not used, and no request is made to a third-party domain. Fonts and images are served by the Site itself. Responses from the host, GitHub Pages, do not set cookies.</p>
+<p>On 8 December 2026, every page of the Site was loaded and tested in a browser: no cookie was created, session storage (sessionStorage) is not used, and no request is made to a third-party domain. Fonts and images are served by the Site itself. The Site does not instruct its host, Netlify, to set cookies.</p>
 <h2>3. Items stored</h2>
 {tbl}
 <h2>4. Why no consent is requested</h2>
@@ -687,7 +683,7 @@ def cookies_body(lang: str) -> str:
 <h2>1. Zusammenfassung</h2>
 <p>Die Website {DOMAIN} setzt keine Cookies und nutzt keine Tracker zur Reichweitenmessung, für Werbung oder soziale Netzwerke. Sie verwendet einen einzigen, unbedingt erforderlichen Eintrag im Browserspeicher, um Ihre Wahl zwischen heller und dunkler Darstellung zu speichern. Deshalb wird kein Einwilligungsbanner angezeigt.</p>
 <h2>2. Was wir geprüft haben</h2>
-<p>Am 8. Dezember 2026 wurden alle Seiten der Website in einem Browser geladen und geprüft: Es wurde kein Cookie angelegt, der Sitzungsspeicher (sessionStorage) wird nicht genutzt, und es werden keine Anfragen an Domains Dritter gestellt. Schriften und Bilder liefert die Website selbst aus. Die Antworten des Hosters GitHub Pages setzen keine Cookies.</p>
+<p>Am 8. Dezember 2026 wurden alle Seiten der Website in einem Browser geladen und geprüft: Es wurde kein Cookie angelegt, der Sitzungsspeicher (sessionStorage) wird nicht genutzt, und es werden keine Anfragen an Domains Dritter gestellt. Schriften und Bilder liefert die Website selbst aus. Die Website veranlasst den Hoster Netlify nicht, Cookies zu setzen.</p>
 <h2>3. Gespeicherte Einträge</h2>
 {tbl}
 <h2>4. Warum keine Einwilligung eingeholt wird</h2>
@@ -707,7 +703,7 @@ def cookies_body(lang: str) -> str:
 <h2>1. Resumen</h2>
 <p>El sitio {DOMAIN} no instala cookies ni utiliza rastreadores de medición de audiencia, publicidad o redes sociales. Utiliza un único elemento de almacenamiento en su navegador, estrictamente necesario, para recordar si eligió la visualización clara u oscura. Por eso no se muestra ningún banner de consentimiento.</p>
 <h2>2. Qué hemos comprobado</h2>
-<p>El 8 de diciembre de 2026 se cargaron y comprobaron en un navegador todas las páginas del Sitio: no se creó ninguna cookie, no se utiliza el almacenamiento de sesión (sessionStorage) y no se realiza ninguna petición a dominios de terceros. Las fuentes y las imágenes las sirve el propio Sitio. Las respuestas del proveedor de alojamiento, GitHub Pages, no instalan cookies.</p>
+<p>El 8 de diciembre de 2026 se cargaron y comprobaron en un navegador todas las páginas del Sitio: no se creó ninguna cookie, no se utiliza el almacenamiento de sesión (sessionStorage) y no se realiza ninguna petición a dominios de terceros. Las fuentes y las imágenes las sirve el propio Sitio. El Sitio no indica al proveedor de alojamiento, Netlify, que instale cookies.</p>
 <h2>3. Elementos almacenados</h2>
 {tbl}
 <h2>4. Por qué no se solicita consentimiento</h2>
@@ -726,7 +722,7 @@ def cookies_body(lang: str) -> str:
 <h2>1. 概要</h2>
 <p>网站 {DOMAIN} 不设置任何 cookie，也不使用访问统计、广告或社交媒体追踪工具。本站只在您的浏览器中使用一项严格必要的存储，用来记住您选择的浅色或深色显示。因此本站不显示 cookie 同意横幅。</p>
 <h2>2. 我们核查了什么</h2>
-<p>2026 年 12 月 8 日，我们在浏览器中逐一加载并检查了本站全部页面：没有创建任何 cookie，没有使用会话存储（sessionStorage），也没有向任何第三方域名发出请求。字体和图片都由本站自行提供。托管方 GitHub Pages 的响应也不设置 cookie。</p>
+<p>2026 年 12 月 8 日，我们在浏览器中逐一加载并检查了本站全部页面：没有创建任何 cookie，没有使用会话存储（sessionStorage），也没有向任何第三方域名发出请求。字体和图片都由本站自行提供。本站未让托管方 Netlify 设置任何 cookie。</p>
 <h2>3. 存储项目清单</h2>
 {tbl}
 <h2>4. 为什么无需征得同意</h2>
@@ -768,7 +764,7 @@ def terms_body(lang: str) -> str:
 <h2>7. Responsabilité</h2>
 <p>Nous veillons à l’exactitude des informations publiées sans pouvoir garantir qu’elles sont complètes, exemptes d’erreurs ou à jour. Le Site peut être interrompu, notamment pour maintenance ou en raison de l’hébergeur. Dans les limites autorisées par la loi, {COMPANY} ne saurait être tenue responsable des dommages indirects résultant de l’utilisation du Site ou de l’impossibilité d’y accéder. Aucune disposition des présentes n’exclut ni ne limite la responsabilité en cas de dol ou de faute lourde, de dommage corporel, ni toute autre responsabilité qui ne peut être exclue ou limitée en vertu de la loi applicable.</p>
 <h2>8. Liens externes</h2>
-<p>Le Site contient des liens vers des sites tiers (par exemple le site du groupe, GitHub ou la CNIL). Nous ne contrôlons pas ces sites et ne sommes pas responsables de leur contenu ni de leurs pratiques en matière de données personnelles.</p>
+<p>Le Site contient des liens vers des sites tiers (par exemple le site du groupe, Netlify ou la CNIL). Nous ne contrôlons pas ces sites et ne sommes pas responsables de leur contenu ni de leurs pratiques en matière de données personnelles.</p>
 <h2>9. Données personnelles et cookies</h2>
 <p>Voir la {a(pv, L["privacy"].lower())} et la {a(ck, L["cookies"].lower())}.</p>
 <h2>10. Modification des conditions</h2>
@@ -791,7 +787,7 @@ def terms_body(lang: str) -> str:
 <h2>7. Liability</h2>
 <p>We take care that the information published is accurate, but cannot guarantee that it is complete, error-free or up to date. The Site may be interrupted, for example for maintenance or because of the host. To the extent permitted by law, {COMPANY} is not liable for indirect loss arising from use of the Site or inability to access it. Nothing in these terms excludes or limits liability for fraud or gross negligence, for death or personal injury, or any other liability that cannot be excluded or limited under applicable law.</p>
 <h2>8. External links</h2>
-<p>The Site contains links to third-party websites (for example the group website, GitHub or the CNIL). We do not control these websites and are not responsible for their content or their personal data practices.</p>
+<p>The Site contains links to third-party websites (for example the group website, Netlify or the CNIL). We do not control these websites and are not responsible for their content or their personal data practices.</p>
 <h2>9. Personal data and cookies</h2>
 <p>See the {a(pv, L["privacy"].lower())} and the {a(ck, L["cookies"].lower())}.</p>
 <h2>10. Changes to these terms</h2>
@@ -814,7 +810,7 @@ def terms_body(lang: str) -> str:
 <h2>7. Haftung</h2>
 <p>Wir achten auf die Richtigkeit der veröffentlichten Informationen, können aber nicht garantieren, dass sie vollständig, fehlerfrei oder aktuell sind. Die Website kann unterbrochen sein, etwa wegen Wartung oder durch den Hoster. Soweit gesetzlich zulässig, haftet {COMPANY} nicht für mittelbare Schäden aus der Nutzung der Website oder der fehlenden Erreichbarkeit. Diese Bedingungen schließen die Haftung für Vorsatz und grobe Fahrlässigkeit, für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit sowie jede sonstige Haftung, die nach geltendem Recht nicht ausgeschlossen oder beschränkt werden kann, weder aus noch beschränken sie diese.</p>
 <h2>8. Externe Links</h2>
-<p>Die Website enthält Links zu Websites Dritter (zum Beispiel der Website der Gruppe, GitHub oder der CNIL). Wir haben keinen Einfluss auf diese Websites und sind für deren Inhalte und Datenschutzpraktiken nicht verantwortlich.</p>
+<p>Die Website enthält Links zu Websites Dritter (zum Beispiel der Website der Gruppe, Netlify oder der CNIL). Wir haben keinen Einfluss auf diese Websites und sind für deren Inhalte und Datenschutzpraktiken nicht verantwortlich.</p>
 <h2>9. Datenschutz und Cookies</h2>
 <p>Siehe {a(pv, L["privacy"])} und {a(ck, L["cookies"])}.</p>
 <h2>10. Änderungen</h2>
@@ -837,7 +833,7 @@ def terms_body(lang: str) -> str:
 <h2>7. Responsabilidad</h2>
 <p>Procuramos que la información publicada sea exacta, pero no podemos garantizar que sea completa, esté libre de errores o actualizada. El Sitio puede interrumpirse, por ejemplo por mantenimiento o por causas del proveedor de alojamiento. En la medida permitida por la ley, {COMPANY} no será responsable de los daños indirectos derivados del uso del Sitio o de la imposibilidad de acceder a él. Nada en estas condiciones excluye ni limita la responsabilidad por dolo o culpa grave, por daños personales, ni ninguna otra responsabilidad que no pueda excluirse o limitarse conforme a la ley aplicable.</p>
 <h2>8. Enlaces externos</h2>
-<p>El Sitio contiene enlaces a sitios de terceros (por ejemplo, el sitio del grupo, GitHub o la CNIL). No controlamos esos sitios y no somos responsables de su contenido ni de sus prácticas en materia de datos personales.</p>
+<p>El Sitio contiene enlaces a sitios de terceros (por ejemplo, el sitio del grupo, Netlify o la CNIL). No controlamos esos sitios y no somos responsables de su contenido ni de sus prácticas en materia de datos personales.</p>
 <h2>9. Datos personales y cookies</h2>
 <p>Consulte la {a(pv, L["privacy"].lower())} y la {a(ck, L["cookies"].lower())}.</p>
 <h2>10. Modificación de las condiciones</h2>
@@ -859,7 +855,7 @@ def terms_body(lang: str) -> str:
 <h2>7. 责任</h2>
 <p>我们尽力确保所发布信息准确，但不保证其完整、无误或及时更新。本站可能因维护或托管方原因而中断。在法律允许的范围内，{COMPANY} 不对因使用或无法访问本站而产生的间接损失承担责任。本条款不排除也不限制对欺诈或重大过失、人身伤害或死亡的责任，以及依适用法律不得排除或限制的任何其他责任。</p>
 <h2>8. 外部链接</h2>
-<p>本站包含指向第三方网站的链接（例如集团网站、GitHub 或 CNIL）。我们无法控制这些网站，对其内容和个人数据处理做法不承担责任。</p>
+<p>本站包含指向第三方网站的链接（例如集团网站、Netlify 或 CNIL）。我们无法控制这些网站，对其内容和个人数据处理做法不承担责任。</p>
 <h2>9. 个人数据与 Cookie</h2>
 <p>见{a(pv, L["privacy"])}和{a(ck, L["cookies"])}。</p>
 <h2>10. 条款变更</h2>

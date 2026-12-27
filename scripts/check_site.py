@@ -29,6 +29,8 @@ FORBIDDEN = re.compile(
 )
 ALLOWED_EXTERNAL = (
     "https://ekoh1230.github.io/",
+    "https://aurabridge.co",
+    "https://www.netlify.com",
     "https://www.brightbridgegroup.com",
     "https://github.com",
     "https://pages.github.com",
@@ -45,7 +47,7 @@ ALLOWED_EXTERNAL = (
 # localStorage for the visitor's own light/dark choice, key "ab-theme" (see check_theme).
 LEGAL_FILES = ("legal.html", "privacy.html", "cookies.html", "terms.html")
 # No page or script may show a "to be completed" placeholder. Pending company facts are omitted
-# from the pages and listed in the TODO comment at the top of scripts/legal.py.
+# from the pages until the company supplies them.
 PLACEHOLDER = re.compile(r"待补|待補|todo-gap|\bTODO\b|\bTBD\b|\[à compléter\]|\[to be completed\]", re.I)
 STORAGE = re.compile(r"sessionStorage|document\.cookie|googleapis|gstatic|gtag|analytics|hotjar|facebook\.net|unpkg|jsdelivr|fonts\.google", re.I)
 
