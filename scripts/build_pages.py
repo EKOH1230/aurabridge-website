@@ -321,7 +321,7 @@ def seo_tags(lang: str, filename: str, title: str, description: str) -> str:
     for other in LANGS:
         if other != lang:
             tags.append(f'<meta property="og:locale:alternate" content="{OG_LOCALE[other]}">')
-    ico = f"{SITE}/favicon.ico"
+    ico = f"{SITE}/favicon.ico?v=2"
     tags.append(f'<link rel="icon" href="{ico}" sizes="48x48">')
     return "\n  ".join(tags)
 
@@ -473,7 +473,7 @@ def shell(lang: str, filename: str, title: str, description: str, body: str, nes
   <script>{THEME_INIT}</script>{hreflang_tags(filename)}
   <title>{esc(title)}</title>
   {seo_tags(lang, filename, title, description)}
-  <link rel="icon" type="image/svg+xml" href="{fav}">
+  <link rel="icon" type="image/svg+xml" href="{fav}?v=2">
   <link rel="stylesheet" href="{css}">
   {prod_css}
   <script src="{js}" defer></script>
