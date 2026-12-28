@@ -100,7 +100,7 @@ def iter_html():
 def resolve(page: Path, link: str) -> Path | None:
     if not link or link.startswith(("#", "mailto:", "tel:", "http://", "https:")):
         return None
-    return (page.parent / link.split("#", 1)[0]).resolve()
+    return (page.parent / link.split("#", 1)[0].split("?", 1)[0]).resolve()
 
 
 def check_theme(pages) -> list[str]:
