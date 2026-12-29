@@ -27,7 +27,7 @@ English is at the site root. Simplified Chinese, French, German, and Spanish cop
 
 ## Fonts
 
-Headings use Source Serif 4 and body text uses Source Sans 3, both designed by Adobe and licensed under the SIL Open Font License, Version 1.1. The font files are hosted in `assets/fonts/`; licence texts are in those folders. The site does not load fonts from a third-party CDN.
+Headings use Instrument Serif, body text uses Manrope, and labels use IBM Plex Mono. The fonts are self-hosted under `assets/fonts/` with their SIL Open Font License texts. Chinese uses system CJK fallbacks. The site does not load fonts from a third-party CDN.
 
 ## Privacy and forms
 

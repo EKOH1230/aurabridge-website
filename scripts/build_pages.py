@@ -72,7 +72,7 @@ THEME_INIT = (
     "if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}"
     "d.setAttribute('data-theme',t);"
     "var m=document.querySelector('meta[name=theme-color]');"
-    "if(m)m.setAttribute('content',t==='dark'?'#0b1a29':'#123f61')})();"
+    "if(m)m.setAttribute('content',t==='dark'?'#121110':'#ffffff')})();"
 )
 
 def lang_flag_label(code: str) -> str:
@@ -392,7 +392,7 @@ def footer(lang: str, nested: bool = False) -> str:
     contact = here(lang, "contact.html", nested)
     legal_links = "".join(f'<a href="{here(lang, FILES[k], nested)}">{esc(LABELS[lang][k])}</a>' for k in KINDS)
     home = here(lang, "index.html", nested)
-    return f'''  <footer class="site-footer"><div class="container footer-main"><div><a class="footer-brand" href="{home}">AuraBridge</a><p>{esc(u["footer_brand"])}</p><p class="footer-parent"><a href="https://www.brightbridgegroup.com" target="_blank" rel="noopener noreferrer">{esc(u["footer_parent"])}<span class="visually-hidden">{esc(u["new_tab"])}</span></a></p><p class="footer-address"><span class="address-label">{esc(u["addr_mainland"])}</span>{esc(u["mainland"])}</p><p class="footer-address"><span class="address-label">{esc(u["addr_holding"])}</span>{esc(u["holding"])}</p><div class="footer-links footer-contact"><a href="mailto:ohashi@brightbridgegroup.com">ohashi@brightbridgegroup.com</a><a href="tel:+8676989399795">+86 769 8939 9795</a></div></div><div><h3>{esc(u["explore"])}</h3><div class="footer-links"><a href="{about}">{esc(u["about"])}</a><a href="{partnerships}">{esc(u["partnerships"])}</a><a href="{products}">{esc(u["products"])}</a></div></div><div><h3>{esc(u["information"])}</h3><div class="footer-links"><a href="{contact}">{esc(u["contact"])}</a>{legal_links}</div></div></div><div class="container footer-bottom"><span>© 2026 AuraBridge</span><span>Hong Kong Bright Bridge Group Co., Limited</span></div></footer>
+    return f'''  <footer class="site-footer"><div class="container footer-main"><div><a class="footer-brand" href="{home}" aria-label="AuraBridge"><img class="footer-brand__light" src="{asset(lang, "assets/aurabridge-logo.png", nested)}" alt="AuraBridge" width="1319" height="400"><img class="footer-brand__dark" src="{asset(lang, "assets/aurabridge-logo-light.png", nested)}" alt="AuraBridge" width="1319" height="400"></a><p>{esc(u["footer_brand"])}</p><p class="footer-parent"><a href="https://www.brightbridgegroup.com" target="_blank" rel="noopener noreferrer">{esc(u["footer_parent"])}<span class="visually-hidden">{esc(u["new_tab"])}</span></a></p><p class="footer-address"><span class="address-label">{esc(u["addr_mainland"])}</span>{esc(u["mainland"])}</p><p class="footer-address"><span class="address-label">{esc(u["addr_holding"])}</span>{esc(u["holding"])}</p><div class="footer-links footer-contact"><a href="mailto:ohashi@brightbridgegroup.com">ohashi@brightbridgegroup.com</a><a href="tel:+8676989399795">+86 769 8939 9795</a></div></div><div><h3>{esc(u["explore"])}</h3><div class="footer-links"><a href="{about}">{esc(u["about"])}</a><a href="{partnerships}">{esc(u["partnerships"])}</a><a href="{products}">{esc(u["products"])}</a></div></div><div><h3>{esc(u["information"])}</h3><div class="footer-links"><a href="{contact}">{esc(u["contact"])}</a>{legal_links}</div></div></div><div class="container footer-bottom"><span>© 2026 AuraBridge</span><span>Hong Kong Bright Bridge Group Co., Limited</span></div></footer>
 <button class="back-to-top" type="button" data-back-to-top hidden aria-label="{esc(u["back_top"])}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></button>'''
 
 
@@ -468,7 +468,7 @@ def shell(lang: str, filename: str, title: str, description: str, body: str, nes
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="{esc(description)}">
-  <meta name="theme-color" content="#123f61">
+  <meta name="theme-color" content="#ffffff">
   <meta name="color-scheme" content="light dark">
   <script>{THEME_INIT}</script>{hreflang_tags(filename)}
   <title>{esc(title)}</title>
@@ -521,60 +521,63 @@ def breadcrumb(lang: str, nested: bool, *trail) -> str:
 
 def build_home(lang: str) -> None:
     c, u = PAGES[lang], UI[lang]
-    a = alts(lang)
     nested = False
-    p2406 = here(lang, "products/kh-2406.html", nested)
-    p2307 = here(lang, "products/kh-2307.html", nested)
-    p1600 = here(lang, "products/ob-1600.html", nested)
     products = here(lang, "products.html", nested)
     about = here(lang, "about.html", nested)
     partnerships = here(lang, "partnerships.html", nested)
     contact = here(lang, "contact.html", nested)
     img2406 = asset_photo(lang, KH2406[0][0], nested)
-    # Graded still-life of kh-2406-4.jpg for the homepage hero only. Separate
-    # desktop and mobile frames keep the full product in view (no crop).
-    img2406_hero = asset(lang, "assets/products/kh-2406/kh-2406-4-hero-desktop.jpg", nested)
-    img2406_hero_m = asset(lang, "assets/products/kh-2406/kh-2406-4-hero-mobile.jpg", nested)
-    img2406_card = asset_photo(lang, KH2406_CARD, nested)
-    img2307_card = asset_photo(lang, KH2307_CARD, nested)
-    img1600_card = asset_photo(lang, OB1600_CARD, nested)
-    body = f'''    <section class="hero">
-      <div class="hero-media">
-        <picture>
-          <source media="(max-width: 900px)" srcset="{img2406_hero_m} 780w" sizes="100vw" width="780" height="700">
-          <img src="{img2406_hero}" srcset="{img2406_hero} 2880w" sizes="100vw" alt="{esc(c["alt_kh2406_hero"])}" width="2880" height="1620">
-        </picture>
-      </div>
-      <div class="container hero-inner">
-        <div class="hero-copy">
-          <div class="eyebrow">{esc(c["home_eyebrow"])}</div>
-          <h1>{esc(c["home_h1"])}</h1>
-          <p class="hero-lead">{esc(c["home_lead"])}</p>
-          <div class="hero-actions"><a class="button light" href="{contact}#request-a-quote">{esc(c["cta_quote"])}</a></div>
-        </div>
-      </div>
-    </section>
+    hero_img = asset_photo(lang, KH2406[0][0], nested)
+    story_img = asset_photo(lang, KH2406[1][0], nested)
+
+    slides = []
+    # The original KH-2307 photograph is intentionally shown whole; its cut-out is poor.
+    base_models = [
+        {"model":"KH-2406", "group":"scalp", "files":KH2406,
+         "name":u["name_kh2406"], "copy":c["card_kh2406_p"],
+         "specs":[c["card_kh2406_s1"],c["card_kh2406_s2"],c["card_kh2406_s3"]], "alt":alts(lang)["kh2406"][0]},
+    ]
+    base_models += RANGE_MODELS
+    base_models += [
+        {"model":"KH-2307", "group":"scalp", "files":KH2307,
+         "name":u["name_kh2307"], "copy":c["card_kh2307_p"],
+         "specs":[c["card_kh2307_s1"],c["card_kh2307_s2"],c["card_kh2307_s3"],c["card_kh2307_s4"]], "alt":alts(lang)["kh2307"][0]},
+        {"model":"OB-1600", "group":"care", "files":OB1600,
+         "name":u["name_ob1600"], "copy":c["card_ob1600_p"], "specs":[], "alt":alts(lang)["ob1600"][0]},
+    ]
+    group_labels = {"scalp":c["vendor_scalp"], "face":c["vendor_face"], "care":c["vendor_care"]}
+    for i, item in enumerate(base_models, 1):
+        model = item["model"]
+        if "name" in item:
+            name, desc, specs, alt = item["name"], item["copy"], item["specs"], item["alt"]
+            img = item["files"][0][0]
+            w, h = item["files"][0][1:3]
+        else:
+            cp = item["copy"][lang]
+            name, desc, specs, alt = cp["name"], cp["card_p"], cp["card_specs"], cp["alt"]
+            img = item["files"][0][0]
+            w, h = item["files"][0][1:3]
+        if model == "KH-2307":
+            src = asset(lang, "assets/product-images/kh-2307-1.jpg", nested)
+        else:
+            src = asset_photo(lang, img, nested)
+        href = here(lang, f"products/{model.lower()}.html", nested)
+        spec_html = "".join(f"<span>{esc(x)}</span>" for x in specs)
+        slides.append(f'''<article class="slide" aria-label="{esc(u["carousel_slide"])} {i} / 10: {model}">
+          <div class="product-stage{' square' if model == 'KH-2307' else ''}"><img src="{src}" alt="{esc(alt)}" width="{w}" height="{h}" {"loading=\"lazy\"" if i > 2 else ""}></div>
+          <div class="slide-info"><div class="slide-top"><span class="model">{model}</span><span class="group">{esc(group_labels[item['group']])}</span></div>
+            <h3>{esc(name)}</h3><p>{esc(desc)}</p><div class="specs">{spec_html}</div>
+            <a class="slide-link" href="{href}">{esc(u["view_product"])} <span aria-hidden="true">↗</span></a></div></article>''')
+    body = f'''<section class="hero" id="top" aria-labelledby="home-title"><div class="hero-rule"></div><div class="container hero-inner">
+      <div class="hero-copy"><div class="eyebrow">{esc(c["home_eyebrow"])}</div><h1 id="home-title">{esc(c["home_h1"])}</h1><p class="lead">{esc(c["home_lead"])}</p><a class="button primary" href="#request-a-quote">{esc(c["cta_quote"])} <span aria-hidden="true">↗</span></a></div>
+      <div class="hero-visual"><div class="spot"></div><img src="{hero_img}" alt="{esc(alts(lang)["kh2406"][0])}" width="1141" height="1600"><div class="hero-caption">KH-2406 / {esc(u["name_kh2406"])}</div></div></div></section>
     <div class="preview-strip"><div class="container"><strong>{esc(c["strip_kicker"])}</strong><i aria-hidden="true"></i><span>{esc(c["strip_home"])}</span></div></div>
-    <section class="section section-band-sky" aria-labelledby="portfolio-title"><div class="container"><div class="section-heading"><div class="eyebrow">{esc(c["range_eyebrow"])}</div><h2 id="portfolio-title">{esc(c["range_h2"])}</h2><p>{esc(c["range_p"])}</p><a class="text-link" href="{products}">{esc(c["browse_range"])} <span aria-hidden="true">→</span></a></div>
-        <div class="highlight-grid">
-          <a class="highlight" href="{p2406}"><img src="{img2406_card}" srcset="{img2406_card} 1141w" sizes="(min-width: 1000px) 30vw, (min-width: 640px) 45vw, 92vw" alt="{esc(a["kh2406"][0])}" width="1141" height="1600"><span>KH-2406</span><strong>{esc(u["name_kh2406"])}</strong></a>
-          <a class="highlight" href="{p2307}"><img src="{img2307_card}" srcset="{img2307_card} 800w" sizes="(min-width: 1000px) 30vw, (min-width: 640px) 45vw, 92vw" alt="{esc(a["kh2307"][0])}" width="800" height="800"><span>KH-2307</span><strong>{esc(u["name_kh2307"])}</strong></a>
-          <a class="highlight" href="{p1600}"><img src="{img1600_card}" srcset="{img1600_card} 1200w" sizes="(min-width: 1000px) 30vw, (min-width: 640px) 45vw, 92vw" alt="{esc(a["ob1600"][0])}" width="1200" height="900"><span>OB-1600</span><strong>{esc(u["name_ob1600"])}</strong></a>
-        </div>
-        {callout(lang, c["callout_eyebrow"], c["callout_h2"], contact + "#request-a-quote", c["cta_quote"])}
-    </div></section>
-    <section class="section section-band-soft" aria-labelledby="intro-title">
-      <div class="container intro-grid">
-        <div><div class="eyebrow">{esc(c["why_eyebrow"])}</div><h2 id="intro-title">{esc(c["why_h2"])}</h2></div>
-        <div class="small-copy"><p class="large-copy">{esc(c["why_large"])}</p><p>{esc(c["why_p"])}</p><a class="text-link" href="{about}">{esc(c["more_about"])} <span aria-hidden="true">→</span></a></div>
-      </div>
-    </section>
-    <section class="section tinted" aria-labelledby="focus-title">
-      <div class="container"><div class="section-heading"><div class="eyebrow">{esc(c["work_eyebrow"])}</div><h2 id="focus-title">{esc(c["work_h2"])}</h2><p>{esc(c["work_p"])}</p></div>
-        {work_list(c["work"])}
-      </div>
-    </section>
-    <section class="section section-band-sky" aria-labelledby="connection-title"><div class="container split-panel"><div class="panel-photo"><img src="{img2406}" srcset="{img2406} 1141w" sizes="(min-width: 900px) 36vw, 92vw" alt="{esc(a["kh2406"][0])}" width="1141" height="1600"></div><div class="panel-copy"><div class="eyebrow">{esc(c["connect_eyebrow"])}</div><h2 id="connection-title">{esc(c["connect_h2"])}</h2><p>{esc(c["connect_p"])}</p><a class="text-link" href="{partnerships}">{esc(c["connect_link"])} <span aria-hidden="true">→</span></a></div></div></section>'''
+    <section class="section range" id="products" aria-labelledby="range-title"><div class="container"><div class="range-head reveal"><div><div class="eyebrow">{esc(c["range_eyebrow"])}</div><h2 id="range-title">{esc(c["range_h2"])}</h2></div><div><p>{esc(c["range_p"])}</p><a class="text-link" href="{products}">{esc(c["browse_range"])} <span aria-hidden="true">↗</span></a></div></div>
+      <div data-carousel class="reveal"><div data-track class="track" aria-label="{esc(c["range_h2"])}">{''.join(slides)}</div><div class="carousel-foot"><span data-count class="count" aria-live="polite"></span><div class="progress"><i data-bar></i></div><div class="arrows"><button class="arrow" type="button" data-prev aria-label="{esc(u["carousel_previous"])}">←</button><button class="arrow" type="button" data-next aria-label="{esc(u["carousel_next"])}">→</button></div></div></div><div class="home-callout reveal">{callout(lang, c["callout_eyebrow"], c["callout_h2"], "#request-a-quote", c["cta_quote"])}</div></div></section>
+    <section class="section about" id="about" aria-labelledby="about-title"><div class="container about-grid"><div class="about-mark reveal"><div class="ring"></div><img src="{story_img}" alt="{esc(alts(lang)["kh2406"][1])}" width="1141" height="1600" loading="lazy"></div><div class="about-copy reveal"><div class="eyebrow">{esc(c["why_eyebrow"])}</div><h2 id="about-title">{esc(c["why_h2"])}</h2><p class="large-copy">{esc(c["why_large"])}</p><p>{esc(c["why_p"])}</p><a href="{about}" class="button outline">{esc(c["more_about"])} <span aria-hidden="true">↗</span></a></div></div></section>
+    <section class="section method" aria-labelledby="method-title"><div class="container"><div class="method-head reveal"><div class="eyebrow">{esc(c["work_eyebrow"])}</div><h2 id="method-title">{esc(c["work_h2"])}</h2><p>{esc(c["work_p"])}</p></div><div class="story-grid"><div class="story-pin reveal"><img src="{hero_img}" alt="{esc(alts(lang)["kh2406"][0])}" width="1141" height="1600" loading="lazy"><span class="story-pin__caption">KH-2406 / {esc(u["name_kh2406"])}</span></div><div class="story-steps stagger reveal">{''.join(f'<article class="method-card"><span class="step-num">{esc(n)}</span><h3>{esc(t)}</h3><p>{esc(d)}</p></article>' for n,t,d in c["work"])}</div></div></div></section>
+    <section class="partner" id="partnership" aria-labelledby="partner-title"><div class="container partner-grid"><div class="reveal"><div class="eyebrow">{esc(c["connect_eyebrow"])}</div><h2 id="partner-title">{esc(c["connect_h2"])}</h2><p class="intro">{esc(c["connect_p"])}</p><a href="{partnerships}" class="button outline">{esc(c["connect_link"])} <span aria-hidden="true">↗</span></a></div><div class="partner-steps reveal">{''.join(f'<article class="partner-step"><span class="step-num">{i:02}</span><div><h3>{esc(t)}</h3><p>{esc(d)}</p></div></article>' for i,(n,t,d) in enumerate(c["part_steps"],1))}</div></div></section>
+    {quote_form(lang)}'''
     write(lang, "index.html", shell(lang, "index.html", c["home_title"], c["home_desc"], body, body_attr=' class="home"'))
 
 
