@@ -1,3 +1,5 @@
+document.documentElement.classList.add('js');
+
 const menuButton = document.querySelector('[data-menu-button]');
 const siteNav = document.querySelector('[data-site-nav]');
 
@@ -33,7 +35,7 @@ if (themeToggle) {
     const label = theme === 'dark' ? themeToggle.dataset.labelLight : themeToggle.dataset.labelDark;
     themeToggle.setAttribute('aria-label', label);
     themeToggle.setAttribute('title', label);
-    if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#0b1a29' : '#123f61');
+    if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#121110' : '#ffffff');
   };
   applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
   themeToggle.addEventListener('click', () => {
@@ -242,4 +244,128 @@ document.querySelectorAll('[data-gallery]').forEach((gallery) => {
     if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
     show(currentIndex() + (dx < 0 ? 1 : -1));
   }, { passive: true });
+});
+
+
+// v4 motion: content remains visible unless JavaScript is active.
+const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+if (!motionQuery.matches) {
+  document.querySelectorAll('main .section-heading, main .content-grid, main .intro-grid, main .work-item, main .product-card, main .product-section__heading, main .callout, main .contact-card, main .quote-layout > *').forEach((element) => {
+    if (!element.closest('.reveal') && element.getBoundingClientRect().top > window.innerHeight) element.classList.add('reveal');
+  });
+  const reveals = [...document.querySelectorAll('.reveal')];
+  reveals.forEach((element) => {
+    const siblings = [...element.parentElement.children].filter((child) => child.matches('.reveal'));
+    if (siblings.length > 1) element.style.transitionDelay = `${Math.min(siblings.indexOf(element), 4) * 110}ms`;
+  });
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (entry.isIntersecting) { entry.target.classList.add('in'); observer.unobserve(entry.target); }
+    }), { threshold: .08, rootMargin: '0px 0px -8% 0px' });
+    reveals.forEach((element) => observer.observe(element));
+  } else reveals.forEach((element) => element.classList.add('in'));
+  const hero = document.querySelector('.hero');
+  const spot = document.querySelector('.spot');
+  const heroProduct = document.querySelector('.hero-visual img');
+  const pin = document.querySelector('.story-pin img');
+  const ring = document.querySelector('.about-mark .ring');
+  if (hero && spot && heroProduct) {
+    let queued = false;
+    const updateMotion = () => {
+      const progress = Math.max(0, Math.min(1, window.scrollY / hero.offsetHeight));
+      spot.style.setProperty('--sx', `${progress * 160 - 40}px`);
+      spot.style.setProperty('--sy', `${progress * 120}px`);
+      heroProduct.style.transform = `translate3d(0,${progress * -60}px,0) scale(${1 - progress * .12})`;
+      if (pin) {
+        const box = pin.parentElement.getBoundingClientRect();
+        const amount = Math.max(0, Math.min(1, 1 - box.top / window.innerHeight));
+        pin.style.transform = `scale(${.86 + amount * .14})`;
+      }
+      if (ring) {
+        const box = ring.getBoundingClientRect();
+        const amount = Math.max(0, Math.min(1, 1 - box.top / window.innerHeight));
+        ring.style.transform = `scale(${.8 + amount * .3})`;
+      }
+      queued = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!queued) { queued = true; requestAnimationFrame(updateMotion); }
+    }, { passive: true });
+    updateMotion();
+  }
+}
+
+// Native horizontal scrolling is the no-script baseline; this adds controls and the progress display.
+document.querySelectorAll('[data-carousel]').forEach((root) => {
+  const track = root.querySelector('[data-track]');
+  if (!track) return;
+  const slides = [...track.children];
+  const count = root.querySelector('[data-count]');
+  const bar = root.querySelector('[data-bar]');
+  const prev = root.querySelector('[data-prev]');
+  const next = root.querySelector('[data-next]');
+  const maxX = () => Math.max(0, track.scrollWidth - track.clientWidth);
+  const position = (index) => Math.min(maxX(), Math.max(0, slides[index].getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft));
+  const current = () => {
+    let best = 0, distance = Infinity;
+    slides.forEach((slide, i) => { const d = Math.abs(position(i) - track.scrollLeft); if (d < distance) { best = i; distance = d; } });
+    return best;
+  };
+  let frame = 0, pending = null;
+  const go = (index) => {
+    const target = Math.max(0, Math.min(slides.length - 1, index));
+    const from = track.scrollLeft, to = position(target);
+    cancelAnimationFrame(frame);
+    if (motionQuery.matches) { track.scrollLeft = to; return; }
+    pending = target;
+    track.style.scrollSnapType = 'none';
+    const start = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, Math.max(0, (now - start) / 650));
+      const e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      track.scrollLeft = from + (to - from) * e;
+      if (p < 1) frame = requestAnimationFrame(step);
+      else { pending = null; track.style.scrollSnapType = ''; }
+    };
+    frame = requestAnimationFrame(step);
+  };
+  const base = () => (pending === null ? current() : pending);
+  const update = () => {
+    const index = current(), max = maxX();
+    if (count) count.textContent = `${String(index + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    if (bar) { const progress = max ? .1 + .9 * track.scrollLeft / max : 1; bar.style.setProperty('--p', String(progress)); bar.parentElement.style.setProperty('--p', String(progress)); }
+    if (prev) prev.disabled = track.scrollLeft <= 2;
+    if (next) next.disabled = track.scrollLeft >= max - 2;
+  };
+  track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  window.addEventListener('resize', update);
+  prev?.addEventListener('click', () => go(base() - 1));
+  next?.addEventListener('click', () => go(base() + 1));
+  track.tabIndex = 0;
+  track.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); go(base() + (event.key === 'ArrowRight' ? 1 : -1)); }
+  });
+  let drag = null;
+  track.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'mouse' && event.button === 0) drag = { x: event.clientX, left: track.scrollLeft, moved: false };
+  });
+  window.addEventListener('pointermove', (event) => {
+    if (!drag) return;
+    const dx = event.clientX - drag.x;
+    if (Math.abs(dx) > 5) { drag.moved = true; track.classList.add('dragging'); track.scrollLeft = drag.left - dx; }
+  });
+  window.addEventListener('pointerup', () => {
+    if (!drag) return;
+    const moved = drag.moved;
+    drag = null;
+    if (!moved) return;
+    const index = current();
+    track.classList.remove('dragging');
+    go(index);
+    const stop = (event) => { event.preventDefault(); event.stopPropagation(); };
+    track.addEventListener('click', stop, { once: true, capture: true });
+    setTimeout(() => track.removeEventListener('click', stop, true), 50);
+  });
+  root.carousel = { go, current, next: () => go(base() + 1) };
+  update();
 });
